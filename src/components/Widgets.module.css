@@ -12,13 +12,21 @@
 
 .grillaHorizontal {
   padding: 10px 12px;
-  overflow-x: auto;
+}
+
+/* Mobile: sólo los últimos 6 meses, a todo el ancho. La imagen mide 663 de ancho y cada
+   semana ocupa 12 px; las últimas 26 semanas son los 312 px de la derecha. Se agranda para
+   que esos 312 px llenen el ancho y se corre a la izquierda lo que sobra. */
+.recorte {
+  display: block;
+  overflow: hidden;
 }
 
 .grillaHorizontal .grilla {
-  width: 100%;
-  min-width: 420px;
+  width: calc(100% * 663 / 312);
+  max-width: none;
   height: auto;
+  margin-left: calc(-100% * 351 / 312);
 }
 
 /* En la sidebar va girada: 663 × 104 pasa a ocupar 104 de ancho y 663 de alto, al 80 %. */

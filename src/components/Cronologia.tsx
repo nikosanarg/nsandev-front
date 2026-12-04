@@ -2,42 +2,62 @@ import Image from "next/image";
 import type { ItemCronologia } from "@/contenido/cronologia";
 import styles from "./Cronologia.module.css";
 
+// Cada ítem es un tuit: avatar, encabezado, texto corto y la vista previa de su enlace.
 export default function Cronologia({ items }: { items: ItemCronologia[] }) {
   const visibles = items.filter((item) => !item.oculto && item.texto.trim());
   return (
     <ol className={styles.lista} aria-label="Cronología">
-      {visibles.map((item) => (
-        <li key={item.id}>
-          <article className={`${styles.card} ${item.tipo === "evento" ? styles.invertida : ""}`}>
-            {item.imagen && (
-              <div className={styles.imagen}>
-                <Image
-                  src={item.imagen.src}
-                  alt={item.imagen.alt}
-                  fill
-                  sizes="(max-width: 600px) 112px, 200px"
-                  style={{ objectFit: "cover", objectPosition: item.imagen.posicion ?? "top" }}
-                />
-              </div>
-            )}
-            <div className={styles.cuerpo}>
-              <p className={styles.texto}>{item.texto}</p>
-              <ul className={styles.meta}>
-                {item.fecha && <li className={styles.chip}>{item.fecha}</li>}
-                <li className={styles.chip}>{item.categoria}</li>
-                {item.estado && <li className={styles.chip}>{item.estado}</li>}
-                {item.enlaces.filter((enlace) => enlace.href).map((enlace) => (
-                  <li key={enlace.href}>
-                    <a className={styles.enlace} href={enlace.href} target="_blank" rel="noopener noreferrer">
-                      {enlace.etiqueta}
+      {visibles.map((item) => {
+        const cuando = item.fecha || item.estado;
+        const extras = (item.extras ?? []).filter((e) => e.href);
+        return (
+          <li key={item.id}>
+            <article className={styles.tuit}>
+              <Image className={styles.avatar} src="/avatar.png" alt="" width={40} height={40} />
+              <div className={styles.cuerpo}>
+                <p className={styles.encabezado}>
+                  <span className={styles.nombre}>n&apos;sande</span>
+                  <span className={styles.tenue}>nsan.dev</span>
+                  {cuando && <span className={styles.tenue}>· {cuando}</span>}
+                </p>
+                <p className={styles.texto}>{item.texto}</p>
+                {item.vista.enlace.href && (
+                  <a
+                    className={`${styles.vista} ${item.tipo === "evento" ? styles.invertida : ""}`}
+                    href={item.vista.enlace.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.vista.imagen && (
+                      <span className={styles.imagen}>
+                        <Image
+                          src={item.vista.imagen.src}
+                          alt={item.vista.imagen.alt}
+                          fill
+                          sizes="96px"
+                          style={{ objectFit: "cover", objectPosition: item.vista.imagen.posicion ?? "top" }}
+                        />
+                      </span>
+                    )}
+                    <span className={styles.vistaTexto}>
+                      <span className={styles.tenue}>{item.vista.enlace.etiqueta}</span>
+                      <span className={styles.vistaNombre}>{item.vista.nombre}</span>
+                    </span>
+                  </a>
+                )}
+                <p className={styles.pie}>
+                  <span>{item.categoria}</span>
+                  {extras.map((e) => (
+                    <a key={e.href} className={styles.extra} href={e.href} target="_blank" rel="noopener noreferrer">
+                      {e.etiqueta}
                     </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
-        </li>
-      ))}
+                  ))}
+                </p>
+              </div>
+            </article>
+          </li>
+        );
+      })}
     </ol>
   );
 }

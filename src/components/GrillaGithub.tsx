@@ -14,16 +14,18 @@ export default function GrillaGithub({ vertical = false }: { vertical?: boolean 
       rel="noopener noreferrer"
       aria-label="Contribuciones en GitHub de nikosanarg"
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- SVG externo, sin optimización posible */}
-      <img
-        className={styles.grilla}
-        src={SRC}
-        alt="Contribuciones en GitHub"
-        width={663}
-        height={104}
-        loading="lazy"
-        decoding="async"
-      />
+      <span className={vertical ? undefined : styles.recorte}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- SVG externo, sin optimización posible */}
+        <img
+          className={styles.grilla}
+          src={SRC}
+          alt="Contribuciones en GitHub"
+          width={663}
+          height={104}
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
     </a>
   );
 }
