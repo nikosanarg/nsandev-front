@@ -1,9 +1,8 @@
-# Portfolio Comercial
+# nsan.dev
 
-Responsable: S. M. Nicolas Omar
-Referencia tecnica: 2026-05-27
-
-Portafolio de productos digitales con foco en impacto real de uso, adopcion sostenida y escalabilidad tecnica.
+Sitio personal: perfil, cronología de proyectos y eventos, y actividad (Platenzen y GitHub).
+El contenido de la cronología está en `src/contenido/cronologia.ts`; lo de abajo es la
+referencia de cada proyecto, de donde salen sus textos.
 
 ## Base tecnologica transversal
 

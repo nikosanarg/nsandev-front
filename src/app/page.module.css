@@ -1,174 +1,64 @@
-.page {
-  --background: #000;
-  --foreground: #000;
-
-  --text-primary: #ededed;
-  --text-secondary: #999;
-
-  --button-primary-hover: #ccc;
-  --button-secondary-hover: #1a1a1a;
-  --button-secondary-border: #1a1a1a;
-
+.pagina {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-family: var(--font-nunito), Arial, Helvetica, sans-serif;
-  background-color: transparent;
-}
-
-.langCorner {
-  position: fixed;
-  top: 18px;
-  right: max(18px, calc((100vw - 1080px) / 2 + 18px));
-  z-index: 50;
-}
-
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 1080px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 2px;
-  background-color: transparent;
-  padding: 7rem 18px 0;
-}
-
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
   gap: 24px;
-  padding: 0 0 4rem;
-}
-
-.intro h1 {
-  max-width: 100%;
-  font-family: var(--font-faculty-glyphic), serif;
-  font-size: 40px;
-  font-weight: 400;
-  line-height: 48px;
-  letter-spacing: -0.8px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
-
-.intro p {
-  max-width: 100%;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
-
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.intro hr {
-  width: 48px;
-  border: 1px solid var(--text-primary);
-}
-
-.ctas {
-  display: flex;
-  flex-direction: row;
   width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px 64px;
 }
 
-.ctas a {
+.principal {
+  flex: 1;
+  min-width: 0;
+  max-width: 600px;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
+  flex-direction: column;
+  gap: 16px;
 }
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
+.lateral {
+  flex: 0 0 300px;
+  padding-top: 16px;
 }
 
-a.secondary {
-  border-color: var(--button-secondary-border);
+.lateralFijo {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
-
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
+/* Mobile: los widgets van como banners después de la bio, y la sidebar no existe. */
+.banners {
+  display: none;
 }
 
-@media (max-width: 1000px) {
-  .langCorner {
-    top: 12px;
-    right: 12px;
+@media (max-width: 960px) {
+  .lateral {
+    display: none;
   }
 
-  .main {
-    gap: 32px;
-    padding: 42px 18px 0;
-  }
-
-  .intro {
-    gap: 16px;
-    padding: 0 0 0;
-  }
-
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
-
-  .previewSection h2 {
-    font-size: 24px;
-    line-height: 30px;
-  }
-
-  .previewSection p {
-    font-size: 15px;
-    line-height: 24px;
+  .banners {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
+@media (max-width: 600px) {
+  .pagina {
+    padding: 0 0 48px;
   }
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+  .principal {
+    gap: 12px;
+  }
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
-
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
+  .banners,
+  .principal > form,
+  .principal > ol {
+    padding: 0 12px;
   }
 }

@@ -1,0 +1,63 @@
+.encabezado {
+  display: flex;
+  flex-direction: column;
+}
+
+.banner {
+  position: relative;
+  height: 180px;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 70% 30%, #12285a 0%, #0a1430 45%, #03060f 100%);
+}
+
+.perfil {
+  position: relative;
+  padding: 0 16px;
+}
+
+/* Solapado a la mitad sobre el banner, como en X. */
+.avatar {
+  display: block;
+  margin-top: -64px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--background);
+}
+
+.nombre {
+  margin-top: 12px;
+  font-family: var(--font-faculty-glyphic), serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.handle {
+  font-size: 14px;
+  color: var(--fg-tenue);
+}
+
+.bio {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.datos {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--fg-tenue);
+}
+
+@media (max-width: 600px) {
+  .banner {
+    height: 128px;
+    border-radius: 0;
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    margin-top: -48px;
+  }
+}

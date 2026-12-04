@@ -1,13 +1,8 @@
 # Project Profile — nsandev-front
 
-**Portfolio comercial** de productos digitales. Es la vidriera pública: presenta cada
-producto del ecosistema con foco en impacto real de uso, adopción sostenida y escalabilidad
-técnica, y describe la base tecnológica transversal.
-
-Los productos que presenta son sistemas reales en producción: Grupo Kaizen
-(mundokaizen.org), Tuxon Lab (tuxon.pro), Taboo (taboo.ar), Valle Verde (valleverde.ar),
-TutiPoker Academy (tutipoker.academy), PlatenZen (platenzen.com), Sagitar.io y Astrohooks.
-Cada uno tiene su propio repo en este workspace.
+**Sitio personal** en nsan.dev: encabezado de perfil, una cronología unificada de proyectos
+y eventos, y dos widgets de actividad (Platenzen, condicional, y la grilla de GitHub). No es
+un portfolio comercial ni para recruiters.
 
 > El [`README.md`](README.md) es la **fuente de verdad del contenido de producto**: qué
 > hace cada proyecto, qué problema resuelve y qué se experimentó técnicamente en él. No se
@@ -16,12 +11,17 @@ Cada uno tiene su propio repo en este workspace.
 ## Stack
 
 - Next.js + React + TypeScript.
-- styled-components.
-- i18next (`react-i18next`) para internacionalización.
+- CSS Modules para los estilos del sitio; `kaizen-lib` para el fondo estrellado.
 
 ## Arquitectura
 
-Aplicación Next.js estándar en `src/`. Sin backend propio: es contenido y presentación.
+Aplicación Next.js estándar en `src/`. Sin backend propio. Dos piezas de servidor, las dos opcionales y por variable de entorno:
+- `PLATENZEN_RESUMEN_URL`: URL que devuelve `{ datos: [{ etiqueta, valor }] }` (2 a 4).
+  `/api/platenzen` la valida; sin ella, o si falla, el widget no aparece.
+- `CONTACTO_WEBHOOK_URL`: webhook que recibe los mensajes de la caja de contacto como
+  `{ content }`. Sin ella, la caja no aparece.
+
+Las dos se leen al construir la página (es estática): cambiarlas pide un deploy nuevo.
 
 ---
 
@@ -42,13 +42,13 @@ checkout hermano.
 
 ## Convenciones propias
 
-- Texto visible nuevo va con su clave de i18next.
-- Los textos de producto se derivan del README, no se improvisan.
+- Sólo español, sin i18n.
+- Los textos se derivan del README o del contenido ya publicado, no se improvisan.
 
 ## Zonas sensibles
 
-- **Es material comercial.** Las descripciones hablan de sistemas reales: no inventar
-  capacidades, métricas, volúmenes de uso ni clientes. Si un dato no está en el README,
+- **Datos reales.** Las descripciones hablan de sistemas y hechos reales: no inventar
+  capacidades, métricas, fechas ni clientes. Si un dato no está en el README,
   preguntá antes de escribirlo.
 - La integración con `sagitar.io` vía `dev:full` es deliberada. No la rompas al reorganizar
   scripts.
@@ -57,12 +57,11 @@ checkout hermano.
 
 ## Interfaz
 
-- Componentes propios con styled-components, más `kaizen-lib` (paquete npm compartido con
+- Componentes propios con CSS Modules, más `kaizen-lib` (paquete npm compartido con
   otros fronts del usuario: tokens y componentes de UI). Antes de crear un componente o
   token nuevo, revisar si `kaizen-lib/ui` o `kaizen-lib/tokens` ya lo resuelve y usarlo o
   evaluarlo como alternativa — es la invariante "Reutilizar antes de crear" del harness
   aplicada a esta librería puntual.
-- i18n con i18next.
 
 ## Tests
 

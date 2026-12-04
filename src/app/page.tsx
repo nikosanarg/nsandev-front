@@ -1,24 +1,37 @@
-import Image from "next/image";
+import CajaContacto from "@/components/CajaContacto";
+import Cronologia from "@/components/Cronologia";
+import Encabezado from "@/components/Encabezado";
+import GrillaGithub from "@/components/GrillaGithub";
+import WidgetPlatenzen from "@/components/WidgetPlatenzen";
+import { cronologia } from "@/contenido/cronologia";
 import styles from "./page.module.css";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
-import SectionTabs from "@/components/SectionTabs";
+
+// Lo condicional se decide con las variables del servidor: sin configurar, ni se monta.
+const hayPlatenzen = Boolean(process.env.PLATENZEN_RESUMEN_URL);
+const hayContacto = Boolean(process.env.CONTACTO_WEBHOOK_URL);
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <div className={styles.langCorner}>
-        <LanguageSwitcher />
-      </div>
+    <div className={styles.pagina}>
+      <main className={styles.principal}>
+        <Encabezado />
 
-      <main className={styles.main}>
-        <div className={styles.intro}>
-          <Image src="/favicon.ico" alt="logo" width={150} height={150} />
-          <h1>{" S. M. Nicolás | n'sande | Nikos90"}</h1>
-        </div>
+        <section className={styles.banners} aria-label="Actividad">
+          {hayPlatenzen && <WidgetPlatenzen compacto />}
+          <GrillaGithub />
+        </section>
 
-        <SectionTabs />
+        {hayContacto && <CajaContacto />}
 
+        <Cronologia items={cronologia} />
       </main>
+
+      <aside className={styles.lateral} aria-label="Actividad">
+        <div className={styles.lateralFijo}>
+          {hayPlatenzen && <WidgetPlatenzen />}
+          <GrillaGithub vertical />
+        </div>
+      </aside>
     </div>
   );
 }

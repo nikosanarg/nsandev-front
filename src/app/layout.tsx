@@ -17,8 +17,8 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "nsande.v",
-  description: "nsande's portfolio",
+  title: "nsan.dev",
+  description: "Ingeniero en sistemas (UTN La Plata). Armo sistemas en el navegador.",
 };
 
 export default function RootLayout({
@@ -27,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${facultyGlyphic.variable} ${nunito.variable}`}>
+    <html lang="es" className={`${facultyGlyphic.variable} ${nunito.variable}`}>
       <body>
         <Providers>{children}</Providers>
         <StarField modo="fijo" color="#dce6ff" cantidad={120} tamanoMax={1.4} />

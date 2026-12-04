@@ -1,52 +1,12 @@
 :root {
   --background: #000000;
   --foreground: #ededed;
-
-  /* Puente hacia kaizen-lib: sólo los tokens que usa LanguageSwitcher.
-     No hay un tono "muted" en esta paleta (dos colores en todo el sitio),
-     así que fg y fg-muted apuntan al mismo; el círculo de hover es lo que
-     marca la interacción, no un cambio de color de ícono. surface-hover,
-     surface-active y ring son nuevos: no había nada a lo que apuntar. */
-  --kz-fg: var(--foreground);
-  --kz-fg-muted: var(--foreground);
-  --kz-surface-hover: rgba(237, 237, 237, 0.08);
-  --kz-surface-active: rgba(237, 237, 237, 0.14);
-  --kz-ring: #8ea2c7;
-  --kz-radius-circle: 50%;
-  --kz-duration-fast: 120ms;
-  --kz-ease: cubic-bezier(0.2, 0, 0, 1);
-
-  /* Relieve neumórfico (Relieve, 0.2.1): reemplaza el borde + degradé propio
-     que tenía ConchaBoton. Negro/blanco, sin matiz —la paleta del sitio ya es
-     así (sólo --background y --foreground)—, mismo criterio que el default
-     de la librería. */
-  --kz-relief-out: 3px 3px 7px rgba(0, 0, 0, 0.55), -3px -3px 7px rgba(255, 255, 255, 0.05);
-  --kz-relief-out-strong: 4px 4px 10px rgba(0, 0, 0, 0.65), -4px -4px 10px rgba(255, 255, 255, 0.08);
-  --kz-relief-in: inset 3px 3px 6px rgba(0, 0, 0, 0.6), inset -3px -3px 6px rgba(255, 255, 255, 0.06);
-
-  /* Tabs y motion (0.2.18): medidas de la fila de pastillas que tenía Tabs
-     propio (4px de aire, píldora) y tiempos de entrada/salida de la lib. */
-  --kz-space-1: 4px;
-  --kz-space-2: 8px;
-  --kz-space-4: 16px;
-  --kz-radius-sm: 6px;
-  --kz-radius-pill: 999px;
-  --kz-font-md: 14px;
-  --kz-duration-enter: 220ms;
-  --kz-duration-exit: 160ms;
-  --kz-ease-enter: cubic-bezier(0.2, 0, 0, 1);
-  --kz-ease-exit: cubic-bezier(0.4, 0, 1, 1);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #000000;
-    --foreground: #ededed;
-  }
+  --fg-tenue: #8b93a3;
+  --acento: #8ea2c7;
 }
 
 html {
-  height: 100%;
+  color-scheme: dark;
 }
 
 html,
@@ -56,9 +16,7 @@ body {
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
+  min-height: 100vh;
   color: var(--foreground);
   background: var(--background);
   font-family: var(--font-nunito), Arial, Helvetica, sans-serif;
@@ -77,8 +35,7 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
 }

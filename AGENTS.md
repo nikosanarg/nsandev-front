@@ -6,9 +6,9 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # AGENTS.md — nsandev-front
 
-Portfolio comercial de productos digitales (Next.js + React + TypeScript +
-styled-components, i18n). Es la vidriera pública del trabajo: presenta cada producto del
-ecosistema y la base tecnológica transversal.
+Sitio personal en nsan.dev (Next.js + React + TypeScript). Estética cercana a X: un
+encabezado de perfil, una cronología de proyectos y eventos, y dos widgets de actividad. No es
+un portfolio para recruiters. Principio rector: menos es más.
 
 ## Harness de ingeniería
 
@@ -17,8 +17,8 @@ Antes de trabajar, leé en este orden:
 1. `../kaizen-harness/dev-workflow.md` — invariantes de trabajo y routing por tipo de tarea.
 2. `./project-profile.md` — stack, comandos y zonas sensibles de este repo.
 
-Cargá **sólo** las responsabilidades (`../kaizen-harness/responsibilities/*.md`) que el
-routing indique. Todo cambio visible carga además `interface.md`.
+Cargá **sólo** las responsabilidades (`../kaizen-harness/skills/*/SKILL.md`) que el
+routing indique. Todo cambio visible carga además `interface`.
 
 **Si el harness no está disponible** —la ruta no existe o no tenés acceso— no lo busques ni
 lo reconstruyas. Seguí `project-profile.md` y las buenas prácticas estándar de la
@@ -28,12 +28,11 @@ terminado.
 
 ## Reglas de este repo
 
-1. **Es material comercial.** Los textos de producto describen sistemas reales en
-   producción: no inventes capacidades, métricas ni clientes. Si un dato no está en el
-   README, preguntá antes de escribirlo.
-2. El `README.md` es la fuente de verdad del contenido de producto. Si cambia lo que un
-   producto hace, se actualiza ahí y después en la web.
-3. Texto visible nuevo va con su clave de i18next.
-4. `npm run dev:full` levanta este repo junto a `sagitar.io` con `concurrently`. Es
+1. **No inventes datos.** Los textos hablan de sistemas y hechos reales: ni capacidades,
+   ni métricas, ni fechas. Si un dato no está en el `README.md` o en
+   `src/contenido/cronologia.ts`, preguntá antes de escribirlo.
+2. El contenido de la cronología vive en `src/contenido/cronologia.ts`. El sitio es sólo en
+   español, sin selector de idiomas.
+3. `npm run dev:full` levanta este repo junto a `sagitar.io` con `concurrently`. Es
    deliberado: hay integración entre ambos.
-5. `npm run build` tiene que pasar limpio antes de considerar terminada cualquier tarea.
+4. `npm run build` tiene que pasar limpio antes de considerar terminada cualquier tarea.
