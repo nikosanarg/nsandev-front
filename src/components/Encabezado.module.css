@@ -36,8 +36,31 @@
 }
 
 .handle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-size: 14px;
   color: var(--fg-tenue);
+}
+
+.redes {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+}
+
+.redes a {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.redes a:hover,
+.redes a:focus-visible {
+  color: var(--foreground);
+  background: rgba(237, 237, 237, 0.08);
 }
 
 .bio {

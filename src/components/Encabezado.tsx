@@ -2,7 +2,14 @@ import Image from "next/image";
 import { StarField } from "kaizen-lib/efectos";
 import { badgesPerfil } from "@/contenido/cronologia";
 import { Badges } from "./Badge";
+import { IconoGithub, IconoInstagram, IconoX } from "./Iconos";
 import styles from "./Encabezado.module.css";
+
+const REDES = [
+  { href: "https://x.com/nsandobal_", nombre: "X", Icono: IconoX },
+  { href: "https://www.instagram.com/nsandobal", nombre: "Instagram", Icono: IconoInstagram },
+  { href: "https://github.com/nikosanarg", nombre: "GitHub", Icono: IconoGithub },
+];
 
 export default function Encabezado() {
   return (
@@ -20,7 +27,18 @@ export default function Encabezado() {
           priority
         />
         <h1 className={styles.nombre}>Nicolás O. Sandobal Mora</h1>
-        <p className={styles.handle}>nsan.dev</p>
+        <div className={styles.handle}>
+          <span>nsan.dev</span>
+          <ul className={styles.redes}>
+            {REDES.map(({ href, nombre, Icono }) => (
+              <li key={href}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-label={nombre} title={nombre}>
+                  <Icono />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
         <ul className={styles.bio}>
           <li>Ingeniero en Sistemas (UTN FRLP)</li>
           <li>Técnico en computación (CET 1 RN)</li>
