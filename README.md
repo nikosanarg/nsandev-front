@@ -24,7 +24,7 @@ Taboo es una plataforma comunitaria para publicar consultas, dudas o confesiones
 ### Valle Verde (valleverde.ar)
 Valle Verde es una plataforma de gestion para una ONG vinculada a cannabis medicinal, pensada para ordenar operacion, trazabilidad y tareas administrativas en un mismo entorno. Resuelve la fragmentacion de procesos internos y la dependencia de planillas/manualidad, ofreciendo paneles por dominio con acceso segmentado por rol. A nivel tecnico, se experimento con modularizacion por areas funcionales, control de permisos en flujo real y consolidacion de formularios operativos con reglas consistentes.
 
-### TutiPoker Academy (tutipoker.academy)
+### TutiPoker Academy (tutipoker.com)
 TutiPoker Academy convierte el aprendizaje de poker en un recorrido progresivo, con una logica parecida a una academia digital por niveles, lecciones y evaluaciones. Resuelve el problema de estudiar teoria de forma aislada, ofreciendo una experiencia de practica guiada con continuidad y medicion de avance. En este proyecto se experimento con diseno instruccional dentro de una app moderna, gestion de contenido academico desde panel administrativo y experiencia de alumno enfocada en retencion.
 
 ### PlatenZen (platenzen.com)

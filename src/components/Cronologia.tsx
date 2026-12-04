@@ -16,7 +16,7 @@ export default function Cronologia({ items }: { items: ItemCronologia[] }) {
               <Image className={styles.avatar} src="/avatar.png" alt="" width={40} height={40} />
               <div className={styles.cuerpo}>
                 <p className={styles.encabezado}>
-                  <span className={styles.nombre}>n&apos;sande</span>
+                  <span className={styles.nombre}>Nicolás O. Sandobal Mora</span>
                   <span className={styles.tenue}>nsan.dev</span>
                   {cuando && <span className={styles.tenue}>· {cuando}</span>}
                 </p>

@@ -12,14 +12,14 @@ export default function Encabezado() {
         <Image
           className={styles.avatar}
           src="/avatar.png"
-          alt="Avatar de n'sande"
+          alt="Avatar de Nicolás O. Sandobal Mora"
           width={128}
           height={128}
           priority
         />
-        <h1 className={styles.nombre}>n&apos;sande</h1>
+        <h1 className={styles.nombre}>Nicolás O. Sandobal Mora</h1>
         <p className={styles.handle}>nsan.dev</p>
-        <p className={styles.bio}>Ingeniero en sistemas (UTN La Plata). Armo sistemas en el navegador.</p>
+        <p className={styles.bio}>Ingeniero en Sistemas (UTN FRLP) y Técnico en computación (CET 1 RN). Armo sistemas en el navegador.</p>
         <p className={styles.datos}>La Plata</p>
       </div>
     </header>

@@ -73,7 +73,7 @@ export const cronologia: ItemCronologia[] = [
     texto: "Una academia de poker por niveles, ahora con Tuxon: entrenar decisiones con feedback en cada mano.",
     vista: {
       nombre: "TutiPoker + Tuxon",
-      enlace: { href: "https://tutipoker.academy", etiqueta: "tutipoker.academy" },
+      enlace: { href: "https://tutipoker.com", etiqueta: "tutipoker.com" },
       imagen: { src: "/assets/projects/tuxon.webp", alt: "Tuxon" },
     },
     fecha: "",
