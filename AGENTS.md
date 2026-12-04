@@ -36,3 +36,6 @@ terminado.
 3. `npm run dev:full` levanta este repo junto a `sagitar.io` con `concurrently`. Es
    deliberado: hay integración entre ambos.
 4. `npm run build` tiene que pasar limpio antes de considerar terminada cualquier tarea.
+5. Vercel construye sólo `master` (`ignoreCommand` en `vercel.json`); no lo saques para tener
+   una preview. El plan cuenta los deploys de todas las ramas y, si se agota el cupo del día,
+   producción queda frenada hasta 24 horas.
