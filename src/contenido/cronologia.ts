@@ -1,6 +1,7 @@
-// Contenido de la cronología. Cada ítem se muestra como un tuit: texto corto y, abajo, la
-// vista previa de su enlace. Los datos salen de lo que ya publicaba el sitio y del README;
-// no se inventan fechas ni datos: lo que no se sabe, no se muestra.
+// Contenido de la cronología. Cada ítem se muestra como un tuit del proyecto: su logo, su
+// nombre, texto corto, badges y, abajo, la vista previa de su enlace. Los datos salen de lo que
+// ya publicaba el sitio y del README; no se inventan fechas ni datos: lo que no se sabe, no se
+// muestra.
 //
 // Para activar algo preparado: una `fecha` o un `href` vacíos no se muestran hasta que se
 // llenen, y un ítem con `oculto: true` no aparece hasta que se saque esa línea. Un ítem sin
@@ -12,122 +13,142 @@ export type ItemCronologia = {
   id: string;
   /** Proyecto: la imagen de la vista previa va a la izquierda. Evento: a la derecha. */
   tipo: "proyecto" | "evento";
+  nombre: string;
+  /** Logo del proyecto, como avatar del tuit. Sin logo, va la inicial del nombre. */
+  logo?: string;
   /** Una o dos frases. */
   texto: string;
-  /** Vista previa del enlace principal: nombre, enlace e imagen opcional. */
-  vista: { nombre: string; enlace: Enlace; imagen?: { src: string; alt: string; posicion?: string } };
   /** Fecha de inicio o del suceso, tal como se muestra. */
   fecha?: string;
-  estado?: string;
-  categoria: string;
+  /** Badges: los que comparten nombre comparten color (ver `coloresBadge`). */
+  badges: string[];
+  /** Vista previa del enlace principal. */
+  vista?: { enlace: Enlace; imagen?: { src: string; alt: string; posicion?: string } };
   /** Enlaces secundarios, discretos, al pie (por ejemplo, Discord). */
   extras?: Enlace[];
   oculto?: boolean;
+};
+
+/** Tono (0-360) de cada badge. Uno nuevo sin tono va en gris. */
+export const coloresBadge: Record<string, number> = {
+  "En curso": 145,
+  Juego: 265,
+  Comunidad: 200,
+  Deporte: 25,
+  Herramienta: 215,
+  Educación: 48,
+  Poker: 355,
+  Gestión: 165,
+  Charla: 320,
+  Concurso: 38,
 };
 
 export const cronologia: ItemCronologia[] = [
   {
     id: "soga",
     tipo: "proyecto",
+    nombre: "SoGa",
+    logo: "/assets/logos/soga.png",
     texto: "Un juego social 3D en el navegador, ambientado en La Plata. «Si la vida fuera una simulación…»",
+    fecha: "",
+    badges: ["Juego", "En curso"],
     vista: {
-      nombre: "SoGa",
       enlace: { href: "https://soga.lol", etiqueta: "soga.lol" },
       imagen: { src: "/assets/projects/soga.webp", alt: "SoGa", posicion: "center" },
     },
-    fecha: "",
-    estado: "En curso",
-    categoria: "Juego social 3D",
     extras: [{ href: "", etiqueta: "Discord" }],
   },
   {
     id: "platenzen",
     tipo: "proyecto",
+    nombre: "Platenzen",
+    logo: "/assets/logos/platenzen.png",
     texto: "Un dashboard de running: el historial de actividad convertido en progreso, objetivos y constancia.",
+    fecha: "",
+    badges: ["Deporte", "Herramienta", "En curso"],
     vista: {
-      nombre: "Platenzen",
       enlace: { href: "https://platenzen.com", etiqueta: "platenzen.com" },
       imagen: { src: "/assets/projects/platenzen.webp", alt: "Platenzen" },
     },
-    fecha: "",
-    estado: "En curso",
-    categoria: "Running",
   },
   {
     id: "mundokaizen",
     tipo: "proyecto",
+    nombre: "MundoKaizen",
+    logo: "/assets/logos/mundokaizen.png",
     texto: "La comunidad de Futsal x3 + !elo en Haxball, con sus canales y rankings en un solo lugar.",
+    fecha: "",
+    badges: ["Comunidad", "Juego", "En curso"],
     vista: {
-      nombre: "MundoKaizen",
       enlace: { href: "https://mundokaizen.org", etiqueta: "mundokaizen.org" },
       imagen: { src: "/assets/projects/kaizen-community.webp", alt: "MundoKaizen" },
     },
-    fecha: "",
-    estado: "En curso",
-    categoria: "Comunidad · Haxball",
     extras: [{ href: "", etiqueta: "Discord" }],
   },
   {
     id: "tutipoker",
     tipo: "proyecto",
+    nombre: "TutiPoker + Tuxon",
+    logo: "/assets/logos/tutipoker.png",
     texto: "Una academia de poker por niveles, ahora con Tuxon: entrenar decisiones con feedback en cada mano.",
+    fecha: "",
+    badges: ["Poker", "Educación"],
     vista: {
-      nombre: "TutiPoker + Tuxon",
       enlace: { href: "https://tutipoker.com", etiqueta: "tutipoker.com" },
       imagen: { src: "/assets/projects/tuxon.webp", alt: "Tuxon" },
     },
-    fecha: "",
-    categoria: "Poker",
   },
   {
     id: "valleverde",
     tipo: "proyecto",
+    nombre: "Valle Verde",
+    logo: "/assets/logos/valleverde.png",
     texto: "La plataforma de gestión de una ONG: paneles por área y acceso por rol.",
-    vista: {
-      nombre: "Valle Verde",
-      enlace: { href: "https://valleverde.ar", etiqueta: "valleverde.ar" },
-    },
     fecha: "",
-    categoria: "Gestión",
+    badges: ["Gestión", "Herramienta"],
+    vista: {
+      enlace: { href: "https://valleverde.ar", etiqueta: "valleverde.ar" },
+      imagen: { src: "/assets/projects/valleverde.webp", alt: "Valle Verde", posicion: "left" },
+    },
   },
   {
     id: "running",
     tipo: "evento",
-    // Un hito de running: el texto, la fecha y, si hay, un enlace con imagen.
+    // Un hito de running: nombre, texto, fecha y, si hay, un enlace con imagen.
+    nombre: "",
     texto: "",
-    vista: { nombre: "", enlace: { href: "", etiqueta: "" } },
     fecha: "",
-    categoria: "Running",
+    badges: ["Deporte"],
     oculto: true,
   },
   {
     id: "santandev",
     tipo: "evento",
-    texto: "Charla en SantanDev sobre experimentos A/B: cómo funcionan en el desarrollo web y en sistemas reales.",
+    nombre: "SantanDev",
+    texto: "Charla sobre experimentos A/B: cómo funcionan en el desarrollo web y en sistemas reales.",
+    fecha: "2022",
+    badges: ["Charla"],
     vista: {
-      nombre: "Experimentos A/B · SantanDev",
       enlace: { href: "https://www.youtube.com/watch?v=Yxdsu-RWsPc", etiqueta: "youtube.com" },
       imagen: {
         src: "https://img.youtube.com/vi/Yxdsu-RWsPc/hqdefault.jpg",
         alt: "Charla sobre experimentos A/B en SantanDev 2022",
       },
     },
-    fecha: "2022",
-    categoria: "Charla",
   },
   {
     id: "dale-aceptar",
     tipo: "evento",
-    texto: "Primer puesto en Dale Aceptar, individual avanzado, con JodaloK: un videojuego hecho en Alice. Último año de la secundaria.",
+    nombre: "Dale Aceptar",
+    texto: "Primer puesto, individual avanzado, con JodaloK: un videojuego hecho en Alice. Último año de la secundaria.",
+    fecha: "2013",
+    badges: ["Concurso", "Juego"],
     vista: {
-      nombre: "JodaloK · Dale Aceptar",
       enlace: { href: "https://www.youtube.com/watch?v=rAozYkxoGSo", etiqueta: "youtube.com" },
       imagen: {
         src: "https://img.youtube.com/vi/rAozYkxoGSo/hqdefault.jpg",
         alt: "Gameplay de JodaloK, Dale Aceptar 2013",
       },
     },
-    fecha: "2013",
-    categoria: "Concurso",
   },
 ];

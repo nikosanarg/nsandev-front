@@ -1,58 +1,73 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
-import type { ItemCronologia } from "@/contenido/cronologia";
+import { coloresBadge, type ItemCronologia } from "@/contenido/cronologia";
 import styles from "./Cronologia.module.css";
 
-// Cada ítem es un tuit: avatar, encabezado, texto corto y la vista previa de su enlace.
+// El tono de cada badge sale de `coloresBadge`; los que comparten nombre comparten color.
+function tono(badge: string): CSSProperties {
+  const h = coloresBadge[badge];
+  return (h === undefined ? { "--s": "0%" } : { "--h": h }) as unknown as CSSProperties;
+}
+
+// Cada ítem es un tuit del proyecto: logo, nombre, texto corto, badges y vista previa.
 export default function Cronologia({ items }: { items: ItemCronologia[] }) {
-  const visibles = items.filter((item) => !item.oculto && item.texto.trim());
+  const visibles = items.filter((item) => !item.oculto && item.texto.trim() && item.nombre.trim());
   return (
     <ol className={styles.lista} aria-label="Cronología">
       {visibles.map((item) => {
-        const cuando = item.fecha || item.estado;
         const extras = (item.extras ?? []).filter((e) => e.href);
+        const vista = item.vista?.enlace.href ? item.vista : null;
         return (
           <li key={item.id}>
             <article className={styles.tuit}>
-              <Image className={styles.avatar} src="/avatar.png" alt="" width={40} height={40} />
+              {item.logo ? (
+                <Image className={styles.avatar} src={item.logo} alt="" width={40} height={40} />
+              ) : (
+                <span className={styles.inicial} style={tono(item.badges[0])} aria-hidden>
+                  {item.nombre[0]}
+                </span>
+              )}
               <div className={styles.cuerpo}>
                 <p className={styles.encabezado}>
-                  <span className={styles.nombre}>Nicolás O. Sandobal Mora</span>
-                  <span className={styles.tenue}>nsan.dev</span>
-                  {cuando && <span className={styles.tenue}>· {cuando}</span>}
+                  <span className={styles.nombre}>{item.nombre}</span>
+                  {item.fecha && <span className={styles.tenue}>· {item.fecha}</span>}
                 </p>
                 <p className={styles.texto}>{item.texto}</p>
-                {item.vista.enlace.href && (
+                <ul className={styles.badges}>
+                  {item.badges.map((badge) => (
+                    <li key={badge} className={styles.badge} style={tono(badge)}>
+                      {badge}
+                    </li>
+                  ))}
+                  {extras.map((e) => (
+                    <li key={e.href}>
+                      <a className={styles.extra} href={e.href} target="_blank" rel="noopener noreferrer">
+                        {e.etiqueta}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                {vista && (
                   <a
                     className={`${styles.vista} ${item.tipo === "evento" ? styles.invertida : ""}`}
-                    href={item.vista.enlace.href}
+                    href={vista.enlace.href}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {item.vista.imagen && (
+                    {vista.imagen && (
                       <span className={styles.imagen}>
                         <Image
-                          src={item.vista.imagen.src}
-                          alt={item.vista.imagen.alt}
+                          src={vista.imagen.src}
+                          alt={vista.imagen.alt}
                           fill
                           sizes="96px"
-                          style={{ objectFit: "cover", objectPosition: item.vista.imagen.posicion ?? "top" }}
+                          style={{ objectFit: "cover", objectPosition: vista.imagen.posicion ?? "top" }}
                         />
                       </span>
                     )}
-                    <span className={styles.vistaTexto}>
-                      <span className={styles.tenue}>{item.vista.enlace.etiqueta}</span>
-                      <span className={styles.vistaNombre}>{item.vista.nombre}</span>
-                    </span>
+                    <span className={styles.vistaTexto}>{vista.enlace.etiqueta}</span>
                   </a>
                 )}
-                <p className={styles.pie}>
-                  <span>{item.categoria}</span>
-                  {extras.map((e) => (
-                    <a key={e.href} className={styles.extra} href={e.href} target="_blank" rel="noopener noreferrer">
-                      {e.etiqueta}
-                    </a>
-                  ))}
-                </p>
               </div>
             </article>
           </li>
