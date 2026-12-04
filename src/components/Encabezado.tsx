@@ -24,7 +24,6 @@ export default function Encabezado() {
           Más que programar, construyo soluciones a mi medida que luego comparto con la comunidad. La
           ciencia es mi eje y todo lo puedo transformar a un juego o un desafío.
         </p>
-        <p className={styles.datos}>La Plata</p>
       </div>
     </header>
   );

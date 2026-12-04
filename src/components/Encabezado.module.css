@@ -49,12 +49,6 @@
   line-height: 1.5;
 }
 
-.datos {
-  margin-top: 8px;
-  font-size: 14px;
-  color: var(--fg-tenue);
-}
-
 @media (max-width: 600px) {
   .banner {
     height: 128px;
