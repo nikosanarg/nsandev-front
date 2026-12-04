@@ -43,6 +43,12 @@
   line-height: 1.5;
 }
 
+.lema {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
 .datos {
   margin-top: 8px;
   font-size: 14px;

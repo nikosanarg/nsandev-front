@@ -18,7 +18,7 @@ const nunito = Nunito({
 
 export const metadata: Metadata = {
   title: "nsan.dev",
-  description: "Ingeniero en Sistemas (UTN FRLP) y Técnico en computación (CET 1 RN). Armo sistemas en el navegador.",
+  description: "Ingeniero en Sistemas (UTN FRLP) y Técnico en computación (CET 1 RN).",
 };
 
 export default function RootLayout({

@@ -19,7 +19,11 @@ export default function Encabezado() {
         />
         <h1 className={styles.nombre}>Nicolás O. Sandobal Mora</h1>
         <p className={styles.handle}>nsan.dev</p>
-        <p className={styles.bio}>Ingeniero en Sistemas (UTN FRLP) y Técnico en computación (CET 1 RN). Armo sistemas en el navegador.</p>
+        <p className={styles.bio}>Ingeniero en Sistemas (UTN FRLP) y Técnico en computación (CET 1 RN).</p>
+        <p className={styles.lema}>
+          Más que programar, construyo soluciones a mi medida que luego comparto con la comunidad. La
+          ciencia es mi eje y todo lo puedo transformar a un juego o un desafío.
+        </p>
         <p className={styles.datos}>La Plata</p>
       </div>
     </header>
