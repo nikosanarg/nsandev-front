@@ -114,11 +114,19 @@
   padding-right: 0;
 }
 
+/* Botón discreto a un enlace secundario (Discord). */
 .extra {
-  color: var(--acento);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #c9cdfb;
+  background: rgba(88, 101, 242, 0.35);
 }
 
 .extra:hover,
 .extra:focus-visible {
-  text-decoration: underline;
+  background: rgba(88, 101, 242, 0.55);
 }

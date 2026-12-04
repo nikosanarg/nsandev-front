@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ItemCronologia } from "@/contenido/cronologia";
 import { Badges, tono } from "./Badge";
+import { IconoDiscord } from "./Iconos";
 import styles from "./Cronologia.module.css";
 
 // Cada ítem es un tuit del proyecto: logo, nombre, texto corto, badges y vista previa.
@@ -32,6 +33,7 @@ export default function Cronologia({ items }: { items: ItemCronologia[] }) {
                     <Badges items={item.badges} />
                     {extras.map((e) => (
                       <a key={e.href} className={styles.extra} href={e.href} target="_blank" rel="noopener noreferrer">
+                        {e.etiqueta === "Discord" && <IconoDiscord size={14} />}
                         {e.etiqueta}
                       </a>
                     ))}

@@ -70,7 +70,7 @@ export const cronologia: ItemCronologia[] = [
       enlace: { href: "https://soga.lol", etiqueta: "soga.lol" },
       imagen: { src: "/assets/projects/soga.webp", alt: "SoGa", posicion: "center" },
     },
-    extras: [{ href: "", etiqueta: "Discord" }],
+    extras: [{ href: "https://discord.gg/z9bENeeb3u", etiqueta: "Discord" }],
   },
   {
     id: "platenzen",
@@ -123,7 +123,7 @@ export const cronologia: ItemCronologia[] = [
       enlace: { href: "https://mundokaizen.org", etiqueta: "mundokaizen.org" },
       imagen: { src: "/assets/projects/kaizen-community.webp", alt: "MundoKaizen" },
     },
-    extras: [{ href: "", etiqueta: "Discord" }],
+    extras: [{ href: "https://discord.gg/Gfrq4jvFSX", etiqueta: "Discord" }],
   },
   {
     id: "taboo",
