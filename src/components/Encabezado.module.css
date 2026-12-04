@@ -1,19 +1,22 @@
 .encabezado {
   display: flex;
   flex-direction: column;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
 }
 
 .banner {
   position: relative;
   height: 180px;
-  border-radius: 0 0 12px 12px;
   overflow: hidden;
   background: radial-gradient(ellipse at 70% 30%, #12285a 0%, #0a1430 45%, #03060f 100%);
 }
 
+/* Fondo negro pleno: el texto del perfil no compite con las estrellas. */
 .perfil {
   position: relative;
-  padding: 0 16px;
+  padding: 0 16px 16px;
+  background: #000;
 }
 
 /* Solapado a la mitad sobre el banner, como en X. */
@@ -53,7 +56,6 @@
 @media (max-width: 600px) {
   .banner {
     height: 128px;
-    border-radius: 0;
   }
 
   .avatar {

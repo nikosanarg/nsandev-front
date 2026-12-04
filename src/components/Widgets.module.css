@@ -17,6 +17,15 @@
 /* Sólo los últimos 6 meses, a todo el ancho. La imagen mide 663 de ancho y cada
    semana ocupa 12 px; las últimas 26 semanas son los 312 px de la derecha. Se agranda para
    que esos 312 px llenen el ancho y se corre a la izquierda lo que sobra. */
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--fg-tenue);
+}
+
 .recorte {
   display: block;
   overflow: hidden;

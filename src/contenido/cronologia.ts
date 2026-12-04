@@ -31,7 +31,8 @@ export type ItemCronologia = {
 
 /** Tono (0-360) de cada badge. Uno sin tono va en gris (como "Finalizado"). */
 export const coloresBadge: Record<string, number> = {
-  "En curso": 145,
+  "En producción": 120,
+  "En curso": 160,
   Juego: 265,
   Comunidad: 200,
   Deporte: 25,
@@ -78,7 +79,7 @@ export const cronologia: ItemCronologia[] = [
     logo: "/assets/logos/tutipoker.png",
     texto: "Una academia de poker por niveles, ahora con Tuxon: entrenar decisiones con feedback en cada mano.",
     fecha: "2025",
-    badges: ["Poker", "Educación"],
+    badges: ["Poker", "Educación", "En producción"],
     vista: {
       enlace: { href: "https://tutipoker.com", etiqueta: "tutipoker.com" },
       imagen: { src: "/assets/projects/tuxon.webp", alt: "Tuxon" },
@@ -91,7 +92,7 @@ export const cronologia: ItemCronologia[] = [
     logo: "/assets/logos/valleverde.png",
     texto: "La plataforma de gestión de una ONG: paneles por área y acceso por rol.",
     fecha: "2024",
-    badges: ["Gestión", "Herramienta"],
+    badges: ["Gestión", "Herramienta", "En producción"],
     vista: {
       enlace: { href: "https://valleverde.ar", etiqueta: "valleverde.ar" },
       imagen: { src: "/assets/projects/valleverde.webp", alt: "Valle Verde", posicion: "left" },
