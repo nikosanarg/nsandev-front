@@ -6,6 +6,8 @@
 // Para activar algo preparado: una `fecha` o un `href` vacíos no se muestran hasta que se
 // llenen, y un ítem con `oculto: true` no aparece hasta que se saque esa línea. Un ítem sin
 // texto tampoco aparece.
+//
+// El orden es de relevancia, el que decide el dueño, no cronológico.
 
 export type Enlace = { href: string; etiqueta: string };
 
@@ -99,6 +101,20 @@ export const cronologia: ItemCronologia[] = [
     },
   },
   {
+    id: "mundokaizen",
+    tipo: "proyecto",
+    nombre: "MundoKaizen",
+    logo: "/assets/logos/mundokaizen.png",
+    texto: "La comunidad de Futsal x3 + !elo en Haxball, con sus canales y rankings en un solo lugar.",
+    fecha: "2020",
+    badges: ["Comunidad", "Juego", "En producción"],
+    vista: {
+      enlace: { href: "https://mundokaizen.org", etiqueta: "mundokaizen.org" },
+      imagen: { src: "/assets/projects/kaizen-community.webp", alt: "MundoKaizen" },
+    },
+    extras: [{ href: "", etiqueta: "Discord" }],
+  },
+  {
     id: "taboo",
     tipo: "proyecto",
     nombre: "Taboo",
@@ -121,20 +137,6 @@ export const cronologia: ItemCronologia[] = [
         alt: "Charla sobre experimentos A/B en SantanDev 2022",
       },
     },
-  },
-  {
-    id: "mundokaizen",
-    tipo: "proyecto",
-    nombre: "MundoKaizen",
-    logo: "/assets/logos/mundokaizen.png",
-    texto: "La comunidad de Futsal x3 + !elo en Haxball, con sus canales y rankings en un solo lugar.",
-    fecha: "2020",
-    badges: ["Comunidad", "Juego", "En curso"],
-    vista: {
-      enlace: { href: "https://mundokaizen.org", etiqueta: "mundokaizen.org" },
-      imagen: { src: "/assets/projects/kaizen-community.webp", alt: "MundoKaizen" },
-    },
-    extras: [{ href: "", etiqueta: "Discord" }],
   },
   {
     id: "running",
