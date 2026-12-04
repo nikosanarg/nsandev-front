@@ -1,13 +1,7 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
-import { coloresBadge, type ItemCronologia } from "@/contenido/cronologia";
+import type { ItemCronologia } from "@/contenido/cronologia";
+import { Badges, tono } from "./Badge";
 import styles from "./Cronologia.module.css";
-
-// El tono de cada badge sale de `coloresBadge`; los que comparten nombre comparten color.
-function tono(badge: string): CSSProperties {
-  const h = coloresBadge[badge];
-  return (h === undefined ? { "--s": "0%" } : { "--h": h }) as unknown as CSSProperties;
-}
 
 // Cada ítem es un tuit del proyecto: logo, nombre, texto corto, badges y vista previa.
 export default function Cronologia({ items }: { items: ItemCronologia[] }) {
@@ -33,20 +27,16 @@ export default function Cronologia({ items }: { items: ItemCronologia[] }) {
                   {item.fecha && <span className={styles.tenue}>· {item.fecha}</span>}
                 </p>
                 <p className={styles.texto}>{item.texto}</p>
-                <ul className={styles.badges}>
-                  {item.badges.map((badge) => (
-                    <li key={badge} className={styles.badge} style={tono(badge)}>
-                      {badge}
-                    </li>
-                  ))}
-                  {extras.map((e) => (
-                    <li key={e.href}>
-                      <a className={styles.extra} href={e.href} target="_blank" rel="noopener noreferrer">
+                {(item.badges.length > 0 || extras.length > 0) && (
+                  <div className={styles.pie}>
+                    <Badges items={item.badges} />
+                    {extras.map((e) => (
+                      <a key={e.href} className={styles.extra} href={e.href} target="_blank" rel="noopener noreferrer">
                         {e.etiqueta}
                       </a>
-                    </li>
-                  ))}
-                </ul>
+                    ))}
+                  </div>
+                )}
                 {vista && (
                   <a
                     className={`${styles.vista} ${item.tipo === "evento" ? styles.invertida : ""}`}

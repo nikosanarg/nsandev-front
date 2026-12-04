@@ -1,0 +1,17 @@
+/* Badges: óvalo pintado; el tono lo da --h (ver coloresBadge). */
+.badges {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: hsl(var(--h, 0) var(--s, 70%) 82%);
+  background: hsl(var(--h, 0) var(--s, 45%) 28% / 0.75);
+}

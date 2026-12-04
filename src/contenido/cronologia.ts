@@ -31,19 +31,31 @@ export type ItemCronologia = {
   oculto?: boolean;
 };
 
-/** Tono (0-360) de cada badge. Uno sin tono va en gris (como "Finalizado"). */
+/**
+ * Tono (0-360) de cada badge, en la cronología y en el perfil. Los que dicen lo mismo con otra
+ * palabra comparten tono (Juego y Gaming, Herramienta y Builder, Charla y Orador). Uno sin
+ * tono va en gris (como "Finalizado").
+ */
 export const coloresBadge: Record<string, number> = {
-  "En producción": 120,
-  Juego: 265,
-  Comunidad: 200,
-  Deporte: 25,
-  Herramienta: 215,
-  Educación: 48,
   Poker: 355,
+  Charla: 315,
+  Orador: 315,
+  IA: 290,
+  Juego: 260,
+  Gaming: 260,
+  Herramienta: 225,
+  Builder: 225,
+  Comunidad: 195,
   Gestión: 165,
-  Charla: 320,
-  Concurso: 38,
+  "En producción": 125,
+  Ciencia: 80,
+  Educación: 50,
+  Concurso: 35,
+  Deporte: 15,
 };
+
+/** Badges del perfil, debajo de la descripción. */
+export const badgesPerfil = ["IA", "Comunidad", "Gaming", "Ciencia", "Orador", "Builder"];
 
 export const cronologia: ItemCronologia[] = [
   {

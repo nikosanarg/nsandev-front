@@ -47,6 +47,10 @@
   line-height: 1.5;
 }
 
+.badges {
+  margin-top: 12px;
+}
+
 .lema {
   margin-top: 4px;
   font-size: 15px;

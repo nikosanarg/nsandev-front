@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { StarField } from "kaizen-lib/efectos";
+import { badgesPerfil } from "@/contenido/cronologia";
+import { Badges } from "./Badge";
 import styles from "./Encabezado.module.css";
 
 export default function Encabezado() {
@@ -30,6 +32,7 @@ export default function Encabezado() {
         <p className={styles.lema}>
           La ciencia es mi eje y todo nuevo desafío es susceptible de transformarlo en un juego.
         </p>
+        <Badges items={badgesPerfil} className={styles.badges} />
       </div>
     </header>
   );
