@@ -34,7 +34,6 @@ export type ItemCronologia = {
 /** Tono (0-360) de cada badge. Uno sin tono va en gris (como "Finalizado"). */
 export const coloresBadge: Record<string, number> = {
   "En producción": 120,
-  "En curso": 160,
   Juego: 265,
   Comunidad: 200,
   Deporte: 25,
@@ -54,7 +53,7 @@ export const cronologia: ItemCronologia[] = [
     logo: "/assets/logos/soga.png",
     texto: "Un juego social 3D en el navegador, ambientado en La Plata. «Si la vida fuera una simulación…»",
     fecha: "2026",
-    badges: ["Juego", "En curso"],
+    badges: ["Juego", "En producción"],
     vista: {
       enlace: { href: "https://soga.lol", etiqueta: "soga.lol" },
       imagen: { src: "/assets/projects/soga.webp", alt: "SoGa", posicion: "center" },
@@ -68,7 +67,7 @@ export const cronologia: ItemCronologia[] = [
     logo: "/assets/logos/platenzen.png",
     texto: "Un dashboard de running: el historial de actividad convertido en progreso, objetivos y constancia.",
     fecha: "2026",
-    badges: ["Deporte", "Herramienta", "En curso"],
+    badges: ["Deporte", "Herramienta", "En producción"],
     vista: {
       enlace: { href: "https://platenzen.com", etiqueta: "platenzen.com" },
       imagen: { src: "/assets/projects/platenzen.webp", alt: "Platenzen" },
