@@ -24,8 +24,8 @@ export default function Encabezado() {
           <li>Técnico en computación (CET 1 RN)</li>
         </ul>
         <p className={styles.lema}>
-          Me gusta programar, pero más me gusta construir soluciones a mi medida y compartirlas con la
-          comunidad.
+          Me gusta programar, pero más me gusta construir soluciones a medida y compartirlas con el
+          mundo.
         </p>
         <p className={styles.lema}>
           La ciencia es mi eje y todo nuevo desafío es susceptible de transformarlo en un juego.
