@@ -29,7 +29,7 @@ export type ItemCronologia = {
   oculto?: boolean;
 };
 
-/** Tono (0-360) de cada badge. Uno nuevo sin tono va en gris. */
+/** Tono (0-360) de cada badge. Uno sin tono va en gris (como "Finalizado"). */
 export const coloresBadge: Record<string, number> = {
   "En curso": 145,
   Juego: 265,
@@ -50,7 +50,7 @@ export const cronologia: ItemCronologia[] = [
     nombre: "SoGa",
     logo: "/assets/logos/soga.png",
     texto: "Un juego social 3D en el navegador, ambientado en La Plata. «Si la vida fuera una simulación…»",
-    fecha: "",
+    fecha: "2026",
     badges: ["Juego", "En curso"],
     vista: {
       enlace: { href: "https://soga.lol", etiqueta: "soga.lol" },
@@ -64,7 +64,7 @@ export const cronologia: ItemCronologia[] = [
     nombre: "Platenzen",
     logo: "/assets/logos/platenzen.png",
     texto: "Un dashboard de running: el historial de actividad convertido en progreso, objetivos y constancia.",
-    fecha: "",
+    fecha: "2026",
     badges: ["Deporte", "Herramienta", "En curso"],
     vista: {
       enlace: { href: "https://platenzen.com", etiqueta: "platenzen.com" },
@@ -72,26 +72,12 @@ export const cronologia: ItemCronologia[] = [
     },
   },
   {
-    id: "mundokaizen",
-    tipo: "proyecto",
-    nombre: "MundoKaizen",
-    logo: "/assets/logos/mundokaizen.png",
-    texto: "La comunidad de Futsal x3 + !elo en Haxball, con sus canales y rankings en un solo lugar.",
-    fecha: "",
-    badges: ["Comunidad", "Juego", "En curso"],
-    vista: {
-      enlace: { href: "https://mundokaizen.org", etiqueta: "mundokaizen.org" },
-      imagen: { src: "/assets/projects/kaizen-community.webp", alt: "MundoKaizen" },
-    },
-    extras: [{ href: "", etiqueta: "Discord" }],
-  },
-  {
     id: "tutipoker",
     tipo: "proyecto",
     nombre: "TutiPoker + Tuxon",
     logo: "/assets/logos/tutipoker.png",
     texto: "Una academia de poker por niveles, ahora con Tuxon: entrenar decisiones con feedback en cada mano.",
-    fecha: "",
+    fecha: "2025",
     badges: ["Poker", "Educación"],
     vista: {
       enlace: { href: "https://tutipoker.com", etiqueta: "tutipoker.com" },
@@ -104,7 +90,7 @@ export const cronologia: ItemCronologia[] = [
     nombre: "Valle Verde",
     logo: "/assets/logos/valleverde.png",
     texto: "La plataforma de gestión de una ONG: paneles por área y acceso por rol.",
-    fecha: "",
+    fecha: "2024",
     badges: ["Gestión", "Herramienta"],
     vista: {
       enlace: { href: "https://valleverde.ar", etiqueta: "valleverde.ar" },
@@ -112,14 +98,13 @@ export const cronologia: ItemCronologia[] = [
     },
   },
   {
-    id: "running",
-    tipo: "evento",
-    // Un hito de running: nombre, texto, fecha y, si hay, un enlace con imagen.
-    nombre: "",
-    texto: "",
-    fecha: "",
-    badges: ["Deporte"],
-    oculto: true,
+    id: "taboo",
+    tipo: "proyecto",
+    nombre: "Taboo",
+    logo: "/assets/logos/taboo.png",
+    texto: "Consultas y confesiones, públicas o anónimas, con la respuesta de la comunidad y una oficial asistida por IA.",
+    fecha: "2024",
+    badges: ["Comunidad", "Finalizado"],
   },
   {
     id: "santandev",
@@ -135,6 +120,30 @@ export const cronologia: ItemCronologia[] = [
         alt: "Charla sobre experimentos A/B en SantanDev 2022",
       },
     },
+  },
+  {
+    id: "mundokaizen",
+    tipo: "proyecto",
+    nombre: "MundoKaizen",
+    logo: "/assets/logos/mundokaizen.png",
+    texto: "La comunidad de Futsal x3 + !elo en Haxball, con sus canales y rankings en un solo lugar.",
+    fecha: "2020",
+    badges: ["Comunidad", "Juego", "En curso"],
+    vista: {
+      enlace: { href: "https://mundokaizen.org", etiqueta: "mundokaizen.org" },
+      imagen: { src: "/assets/projects/kaizen-community.webp", alt: "MundoKaizen" },
+    },
+    extras: [{ href: "", etiqueta: "Discord" }],
+  },
+  {
+    id: "running",
+    tipo: "evento",
+    // Un hito de running: nombre, texto, fecha y, si hay, un enlace con imagen.
+    nombre: "",
+    texto: "",
+    fecha: "",
+    badges: ["Deporte"],
+    oculto: true,
   },
   {
     id: "dale-aceptar",
