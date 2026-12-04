@@ -19,15 +19,17 @@ export default function Encabezado() {
         />
         <h1 className={styles.nombre}>Nicolás O. Sandobal Mora</h1>
         <p className={styles.handle}>nsan.dev</p>
-        <p className={styles.bio}>
-          Ingeniero en Sistemas (UTN FRLP)
-          <br />
-          Técnico en computación (CET 1 RN)
+        <ul className={styles.bio}>
+          <li>Ingeniero en Sistemas (UTN FRLP)</li>
+          <li>Técnico en computación (CET 1 RN)</li>
+        </ul>
+        <p className={styles.lema}>
+          Me gusta programar, pero más me gusta construir soluciones a mi medida y compartirlas con la
+          comunidad.
         </p>
         <p className={styles.lema}>
-          Más que programar, construyo soluciones a mi medida que luego comparto con la comunidad.
+          La ciencia es mi eje y todo nuevo desafío es susceptible de transformarlo en un juego.
         </p>
-        <p className={styles.lema}>La ciencia es mi eje y todo lo puedo transformar a un juego o un desafío.</p>
       </div>
     </header>
   );

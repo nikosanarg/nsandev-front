@@ -29,7 +29,7 @@ export default function Home() {
       <aside className={styles.lateral} aria-label="Actividad">
         <div className={styles.lateralFijo}>
           {hayPlatenzen && <WidgetPlatenzen />}
-          <GrillaGithub vertical />
+          <GrillaGithub />
         </div>
       </aside>
     </div>

@@ -5,16 +5,16 @@ import styles from "./Widgets.module.css";
 // por eso el color base es oscuro: invertido queda como el azul claro del sitio.
 const SRC = "https://ghchart.rshah.org/24477f/nikosanarg";
 
-export default function GrillaGithub({ vertical = false }: { vertical?: boolean }) {
+export default function GrillaGithub() {
   return (
     <a
-      className={`${styles.widget} ${vertical ? styles.grillaVertical : styles.grillaHorizontal}`}
+      className={`${styles.widget} ${styles.grillaHorizontal}`}
       href="https://github.com/nikosanarg"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contribuciones en GitHub de nikosanarg"
     >
-      <span className={vertical ? undefined : styles.recorte}>
+      <span className={styles.recorte}>
         {/* eslint-disable-next-line @next/next/no-img-element -- SVG externo, sin optimización posible */}
         <img
           className={styles.grilla}
