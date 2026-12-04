@@ -55,7 +55,7 @@ export const coloresBadge: Record<string, number> = {
 };
 
 /** Badges del perfil, debajo de la descripción. */
-export const badgesPerfil = ["IA", "Comunidad", "Gaming", "Ciencia", "Orador", "Builder"];
+export const badgesPerfil = ["IA", "Gaming", "Ciencia", "Orador", "Builder"];
 
 export const cronologia: ItemCronologia[] = [
   {

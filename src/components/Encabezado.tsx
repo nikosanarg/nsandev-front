@@ -6,7 +6,7 @@ import { IconoGithub, IconoInstagram, IconoX } from "./Iconos";
 import styles from "./Encabezado.module.css";
 
 const REDES = [
-  { href: "https://x.com/nsandobal_", nombre: "X", Icono: IconoX },
+  { href: "https://x.com/nsande_", nombre: "X", Icono: IconoX },
   { href: "https://www.instagram.com/nsandobal", nombre: "Instagram", Icono: IconoInstagram },
   { href: "https://github.com/nikosanarg", nombre: "GitHub", Icono: IconoGithub },
 ];
