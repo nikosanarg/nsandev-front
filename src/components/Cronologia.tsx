@@ -41,7 +41,10 @@ export default function Cronologia({ items }: { items: ItemCronologia[] }) {
                 )}
                 {vista && (
                   <a
-                    className={`${styles.vista} ${item.tipo === "evento" ? styles.invertida : ""}`}
+                    className={[
+                      styles.vista,
+                      vista.imagen?.grande ? styles.grande : item.tipo === "evento" ? styles.invertida : "",
+                    ].join(" ")}
                     href={vista.enlace.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -52,7 +55,7 @@ export default function Cronologia({ items }: { items: ItemCronologia[] }) {
                           src={vista.imagen.src}
                           alt={vista.imagen.alt}
                           fill
-                          sizes="96px"
+                          sizes={vista.imagen.grande ? "(max-width: 600px) 100vw, 600px" : "96px"}
                           style={{ objectFit: "cover", objectPosition: vista.imagen.posicion ?? "top" }}
                         />
                       </span>

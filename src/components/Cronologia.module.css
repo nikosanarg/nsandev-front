@@ -130,3 +130,20 @@
 .extra:focus-visible {
   background: rgba(88, 101, 242, 0.55);
 }
+
+/* Tarjeta grande (`imagen.grande`): la imagen a todo el ancho, en 16:9, y el sitio debajo. */
+.grande {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.grande .imagen {
+  flex: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.vista.grande .imagen + .vistaTexto {
+  padding-left: 12px;
+}

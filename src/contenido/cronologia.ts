@@ -24,8 +24,11 @@ export type ItemCronologia = {
   fecha?: string;
   /** Badges: los que comparten nombre comparten color (ver `coloresBadge`). */
   badges: string[];
-  /** Vista previa del enlace principal. */
-  vista?: { enlace: Enlace; imagen?: { src: string; alt: string; posicion?: string } };
+  /**
+   * Vista previa del enlace principal. Con `imagen.grande`, la imagen va a todo el ancho del
+   * tuit, en 16:9 y arriba del sitio (la tarjeta grande de X); sin él, miniatura a un costado.
+   */
+  vista?: { enlace: Enlace; imagen?: { src: string; alt: string; posicion?: string; grande?: boolean } };
   /** Enlaces secundarios, discretos, al pie (por ejemplo, Discord). */
   extras?: Enlace[];
   oculto?: boolean;
@@ -68,7 +71,12 @@ export const cronologia: ItemCronologia[] = [
     badges: ["Juego", "En producción"],
     vista: {
       enlace: { href: "https://soga.lol", etiqueta: "soga.lol" },
-      imagen: { src: "/assets/projects/soga.webp", alt: "SoGa", posicion: "center" },
+      imagen: {
+        src: "/assets/projects/soga-jacarandas.webp",
+        alt: "SoGa: la rambla de la Diagonal 73 de La Plata bajo los jacarandás en flor",
+        posicion: "center",
+        grande: true,
+      },
     },
     extras: [{ href: "https://discord.gg/z9bENeeb3u", etiqueta: "Discord" }],
   },
