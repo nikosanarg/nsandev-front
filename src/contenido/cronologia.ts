@@ -81,6 +81,11 @@ export const cronologia: ItemCronologia[] = [
         posicion: "center",
         grande: true,
       },
+      galeria: [
+        { src: "/assets/projects/soga-museo.webp", alt: "SoGa: el Museo de La Plata con sus tigres dientes de sable" },
+        { src: "/assets/projects/soga-plaza-moreno.webp", alt: "SoGa: la fuente de Plaza Moreno" },
+        { src: "/assets/projects/soga-bosque.webp", alt: "SoGa: el lago y el muelle del Bosque" },
+      ],
     },
     extras: [{ href: "https://discord.gg/z9bENeeb3u", etiqueta: "Discord" }],
   },
