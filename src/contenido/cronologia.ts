@@ -11,6 +11,8 @@
 
 export type Enlace = { href: string; etiqueta: string };
 
+export type ImagenVista = { src: string; alt: string; posicion?: string; grande?: boolean };
+
 export type ItemCronologia = {
   id: string;
   /** Proyecto: la imagen de la vista previa va a la izquierda. Evento: a la derecha. */
@@ -27,8 +29,10 @@ export type ItemCronologia = {
   /**
    * Vista previa del enlace principal. Con `imagen.grande`, la imagen va a todo el ancho del
    * tuit, en 16:9 y arriba del sitio (la tarjeta grande de X); sin él, miniatura a un costado.
+   * Con `galeria`, `imagen` es la primera foto de un carrusel en ese tamaño grande, seguida
+   * por las de `galeria`.
    */
-  vista?: { enlace: Enlace; imagen?: { src: string; alt: string; posicion?: string; grande?: boolean } };
+  vista?: { enlace: Enlace; imagen?: ImagenVista; galeria?: ImagenVista[] };
   /** Enlaces secundarios, discretos, al pie (por ejemplo, Discord). */
   extras?: Enlace[];
   oculto?: boolean;

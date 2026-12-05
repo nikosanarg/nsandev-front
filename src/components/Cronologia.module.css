@@ -147,3 +147,101 @@
 .vista.grande .imagen + .vistaTexto {
   padding-left: 12px;
 }
+
+/* Carrusel (`galeria`): fotos en el tamaño de la tarjeta grande, con scroll-snap para el swipe. */
+.carrusel {
+  position: relative;
+}
+
+.pista {
+  display: flex;
+  aspect-ratio: 16 / 9;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.pista::-webkit-scrollbar {
+  display: none;
+}
+
+.pista:focus-visible {
+  outline-offset: -2px;
+}
+
+.diapositiva {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.flecha {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--foreground);
+  background: rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+.flecha:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.anterior {
+  left: 8px;
+}
+
+.siguiente {
+  right: 8px;
+}
+
+.puntos {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  translate: -50% 0;
+  display: flex;
+  gap: 2px;
+  padding: 2px 4px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* El punto se ve chico, pero el área para tocarlo es de 20px. */
+.punto {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.punto::before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: auto;
+  border-radius: 999px;
+  background: rgba(237, 237, 237, 0.45);
+}
+
+.punto[aria-current="true"]::before {
+  background: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pista {
+    scroll-behavior: auto;
+  }
+}
