@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ItemCronologia } from "@/contenido/cronologia";
 import { Badges, tono } from "./Badge";
+import Carrusel from "./Carrusel";
 import { IconoDiscord } from "./Iconos";
 import styles from "./Cronologia.module.css";
 
@@ -12,6 +13,7 @@ export default function Cronologia({ items }: { items: ItemCronologia[] }) {
       {visibles.map((item) => {
         const extras = (item.extras ?? []).filter((e) => e.href);
         const vista = item.vista?.enlace.href ? item.vista : null;
+        const fotos = vista?.imagen ? [vista.imagen, ...(vista.galeria ?? [])] : [];
         return (
           <li key={item.id}>
             <article className={styles.tuit}>
@@ -39,9 +41,22 @@ export default function Cronologia({ items }: { items: ItemCronologia[] }) {
                     ))}
                   </div>
                 )}
-                {vista && (
+                {vista && fotos.length > 1 && (
+                  // Con varias fotos, el enlace queda sólo en el sitio: botones adentro de un
+                  // enlace no son accesibles.
+                  <div className={`${styles.vista} ${styles.grande}`}>
+                    <Carrusel imagenes={fotos} nombre={item.nombre} />
+                    <a className={styles.vistaTexto} href={vista.enlace.href} target="_blank" rel="noopener noreferrer">
+                      {vista.enlace.etiqueta}
+                    </a>
+                  </div>
+                )}
+                {vista && fotos.length <= 1 && (
                   <a
-                    className={`${styles.vista} ${item.tipo === "evento" ? styles.invertida : ""}`}
+                    className={[
+                      styles.vista,
+                      vista.imagen?.grande ? styles.grande : item.tipo === "evento" ? styles.invertida : "",
+                    ].join(" ")}
                     href={vista.enlace.href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -52,7 +67,7 @@ export default function Cronologia({ items }: { items: ItemCronologia[] }) {
                           src={vista.imagen.src}
                           alt={vista.imagen.alt}
                           fill
-                          sizes="96px"
+                          sizes={vista.imagen.grande ? "(max-width: 600px) 100vw, 600px" : "96px"}
                           style={{ objectFit: "cover", objectPosition: vista.imagen.posicion ?? "top" }}
                         />
                       </span>

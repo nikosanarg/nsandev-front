@@ -11,6 +11,8 @@
 
 export type Enlace = { href: string; etiqueta: string };
 
+export type ImagenVista = { src: string; alt: string; posicion?: string; grande?: boolean };
+
 export type ItemCronologia = {
   id: string;
   /** Proyecto: la imagen de la vista previa va a la izquierda. Evento: a la derecha. */
@@ -24,8 +26,13 @@ export type ItemCronologia = {
   fecha?: string;
   /** Badges: los que comparten nombre comparten color (ver `coloresBadge`). */
   badges: string[];
-  /** Vista previa del enlace principal. */
-  vista?: { enlace: Enlace; imagen?: { src: string; alt: string; posicion?: string } };
+  /**
+   * Vista previa del enlace principal. Con `imagen.grande`, la imagen va a todo el ancho del
+   * tuit, en 16:9 y arriba del sitio (la tarjeta grande de X); sin él, miniatura a un costado.
+   * Con `galeria`, `imagen` es la primera foto de un carrusel en ese tamaño grande, seguida
+   * por las de `galeria`.
+   */
+  vista?: { enlace: Enlace; imagen?: ImagenVista; galeria?: ImagenVista[] };
   /** Enlaces secundarios, discretos, al pie (por ejemplo, Discord). */
   extras?: Enlace[];
   oculto?: boolean;
@@ -68,7 +75,17 @@ export const cronologia: ItemCronologia[] = [
     badges: ["Juego", "En producción"],
     vista: {
       enlace: { href: "https://soga.lol", etiqueta: "soga.lol" },
-      imagen: { src: "/assets/projects/soga.webp", alt: "SoGa", posicion: "center" },
+      imagen: {
+        src: "/assets/projects/soga-jacarandas.webp",
+        alt: "SoGa: la rambla de la Diagonal 73 de La Plata bajo los jacarandás en flor",
+        posicion: "center",
+        grande: true,
+      },
+      galeria: [
+        { src: "/assets/projects/soga-museo.webp", alt: "SoGa: el Museo de La Plata con sus tigres dientes de sable" },
+        { src: "/assets/projects/soga-plaza-moreno.webp", alt: "SoGa: la fuente de Plaza Moreno" },
+        { src: "/assets/projects/soga-bosque.webp", alt: "SoGa: el lago y el muelle del Bosque" },
+      ],
     },
     extras: [{ href: "https://discord.gg/z9bENeeb3u", etiqueta: "Discord" }],
   },
