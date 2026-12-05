@@ -21,13 +21,13 @@ export default function Encabezado() {
         <Image
           className={styles.avatar}
           src="/avatar.png"
-          alt="Avatar de Nicolás O. Sandobal Mora"
+          alt="Avatar de Nicolás Sandobal Mora"
           width={128}
           height={128}
           priority
         />
         <div className={styles.filaNombre}>
-          <h1 className={styles.nombre}>Nicolás O. Sandobal Mora</h1>
+          <h1 className={styles.nombre}>Nicolás Sandobal Mora</h1>
           <ul className={styles.redes}>
             {REDES.map(({ href, nombre, Icono }) => (
               <li key={href}>
