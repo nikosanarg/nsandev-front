@@ -82,9 +82,9 @@ export const cronologia: ItemCronologia[] = [
         grande: true,
       },
       galeria: [
-        { src: "/assets/projects/soga-museo.webp", alt: "SoGa: el Museo de La Plata con sus tigres dientes de sable" },
-        { src: "/assets/projects/soga-plaza-moreno.webp", alt: "SoGa: la fuente de Plaza Moreno" },
-        { src: "/assets/projects/soga-bosque.webp", alt: "SoGa: el lago y el muelle del Bosque" },
+        { src: "/assets/projects/soga-catedral.webp", alt: "La Catedral de La Plata en SoGa, con el personaje en la explanada" },
+        { src: "/assets/projects/soga-museo-paseo.webp", alt: "El Museo de La Plata entero desde el Paseo del Bosque" },
+        { src: "/assets/projects/soga-home-mate.webp", alt: "El inicio de SoGa: el personaje tomando mate en la vereda" },
       ],
     },
     extras: [{ href: "https://discord.gg/z9bENeeb3u", etiqueta: "Discord" }],
@@ -112,7 +112,14 @@ export const cronologia: ItemCronologia[] = [
     badges: ["Poker", "Educación", "En producción"],
     vista: {
       enlace: { href: "https://tutipoker.com", etiqueta: "tutipoker.com" },
-      imagen: { src: "/assets/projects/tuxon.webp", alt: "Tuxon" },
+      imagen: { src: "/assets/projects/tuxon-web.webp", alt: "Sitio de TutiPoker" },
+      galeria: [
+        {
+          src: "/assets/projects/tuxon-mesa-river.webp",
+          alt: "Mesa de Tuxon en el river: el jugador decide entre fold, check o apostar",
+        },
+        { src: "/assets/projects/tuxon-mesa-flop.webp", alt: "Mesa de Tuxon en el flop, con la racha de decisiones correctas" },
+      ],
     },
   },
   {
