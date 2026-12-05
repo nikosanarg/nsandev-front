@@ -26,9 +26,8 @@ export default function Encabezado() {
           height={128}
           priority
         />
-        <h1 className={styles.nombre}>Nicolás O. Sandobal Mora</h1>
-        <div className={styles.handle}>
-          <span>nsan.dev</span>
+        <div className={styles.filaNombre}>
+          <h1 className={styles.nombre}>Nicolás O. Sandobal Mora</h1>
           <ul className={styles.redes}>
             {REDES.map(({ href, nombre, Icono }) => (
               <li key={href}>
@@ -39,6 +38,7 @@ export default function Encabezado() {
             ))}
           </ul>
         </div>
+        <Badges items={badgesPerfil} className={styles.badges} />
         <ul className={styles.bio}>
           <li>Ingeniero en Sistemas (UTN FRLP)</li>
           <li>Técnico en computación (CET 1 RN)</li>
@@ -50,7 +50,6 @@ export default function Encabezado() {
         <p className={styles.lema}>
           La ciencia es mi eje y todo nuevo desafío es susceptible de transformarlo en un juego.
         </p>
-        <Badges items={badgesPerfil} className={styles.badges} />
       </div>
     </header>
   );

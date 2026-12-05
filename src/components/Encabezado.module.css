@@ -27,23 +27,24 @@
   box-shadow: 0 0 0 4px var(--background);
 }
 
-.nombre {
+/* Nombre y, a su derecha, los íconos de las redes. */
+.filaNombre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
   margin-top: 12px;
+}
+
+.nombre {
   font-family: var(--font-faculty-glyphic), serif;
   font-size: 24px;
   font-weight: 400;
   line-height: 1.2;
 }
 
-.handle {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 14px;
-  color: var(--fg-tenue);
-}
-
 .redes {
+  color: var(--fg-tenue);
   list-style: none;
   display: flex;
   gap: 4px;
@@ -71,7 +72,7 @@
 }
 
 .badges {
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
 .lema {
