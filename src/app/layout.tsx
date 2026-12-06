@@ -16,9 +16,25 @@ const nunito = Nunito({
   subsets: ["latin"],
 });
 
+const titulo = "Nicolás Sandobal Mora · nsan.dev";
+const descripcion = "Ingeniero en Sistemas (UTN FRLP) y Técnico en computación (CET 1 RN).";
+
+// La imagen para compartir el enlace sale de src/app/opengraph-image.jpg y twitter-image.jpg
+// (convención de archivos de Next). metadataBase fija el dominio: sin él, en Vercel la URL
+// absoluta de la imagen podría salir con el dominio .vercel.app.
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nsan.dev"),
   title: "nsan.dev",
-  description: "Ingeniero en Sistemas (UTN FRLP) y Técnico en computación (CET 1 RN).",
+  description: descripcion,
+  openGraph: {
+    title: titulo,
+    description: descripcion,
+    url: "/",
+    siteName: "nsan.dev",
+    locale: "es_AR",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title: titulo, description: descripcion },
 };
 
 export default function RootLayout({
