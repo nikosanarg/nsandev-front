@@ -34,8 +34,8 @@ export default async function Home() {
 
       <aside className={styles.lateral} aria-label="Actividad">
         <div className={styles.lateralFijo}>
-          {fichaPlatenzen && <ActividadPlatenzen ficha={fichaPlatenzen} />}
           <ContribucionesGithub />
+          {fichaPlatenzen && <ActividadPlatenzen ficha={fichaPlatenzen} />}
         </div>
       </aside>
     </div>

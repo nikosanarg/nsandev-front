@@ -1,9 +1,9 @@
 import type { DatoPlatenzen } from "@/lib/platenzen";
 import styles from "./Widgets.module.css";
 
-// Los números de Platenzen: en mobile, como banner; en la sidebar van dentro de la grilla
+// Los números de Platenzen, como banner en mobile. En la sidebar va sólo la grilla
 // (ver ActividadPlatenzen).
-export function DatosPlatenzen({ datos }: { datos: DatoPlatenzen[] }) {
+function DatosPlatenzen({ datos }: { datos: DatoPlatenzen[] }) {
   return (
     <dl className={styles.datos}>
       {datos.map((dato) => (
