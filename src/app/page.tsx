@@ -1,4 +1,4 @@
-import ActividadPlatenzen from "@/components/ActividadPlatenzen";
+import { GrillaPlatenzen, SemanasPlatenzen } from "@/components/ActividadPlatenzen";
 import ContribucionesGithub from "@/components/ContribucionesGithub";
 import CajaContacto from "@/components/CajaContacto";
 import Cronologia from "@/components/Cronologia";
@@ -29,13 +29,14 @@ export default async function Home() {
 
         <Cronologia
           items={cronologia}
-          adjuntos={fichaPlatenzen ? { platenzen: <ActividadPlatenzen ficha={fichaPlatenzen} /> } : {}}
+          adjuntos={fichaPlatenzen ? { platenzen: <SemanasPlatenzen ficha={fichaPlatenzen} /> } : {}}
         />
       </main>
 
       <aside className={styles.lateral} aria-label="Actividad">
         <div className={styles.lateralFijo}>
           <ContribucionesGithub />
+          {fichaPlatenzen && <GrillaPlatenzen ficha={fichaPlatenzen} />}
         </div>
       </aside>
     </div>

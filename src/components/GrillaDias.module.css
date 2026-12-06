@@ -107,21 +107,22 @@
   background: #ffa05c;
 }
 
-/* Acostada, dentro de un tuit: una columna por semana y el mes arriba. Los hijos llegan en el
-   mismo orden (rótulo y siete días por semana), así que alcanza con que fluyan por columna. */
-.horizontal {
+/* Una fila de celdas, dentro de un tuit. */
+.fila {
   margin-top: 8px;
   background: rgba(237, 237, 237, 0.04);
 }
 
-.horizontal .grilla {
-  justify-content: start;
+.celdasFila {
+  /* Siempre una sola fila: en pantallas angostas las celdas se achican. */
+  display: grid;
   grid-auto-flow: column;
-  grid-template-rows: 12px repeat(7, 12px);
-  grid-template-columns: 14px;
-  grid-auto-columns: 12px;
+  grid-auto-columns: minmax(0, 18px);
+  gap: 4px;
 }
 
-.horizontal .mes {
-  white-space: nowrap;
+.celdasFila .celda {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
 }

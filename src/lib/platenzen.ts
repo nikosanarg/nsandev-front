@@ -68,6 +68,23 @@ function renglones(dia: Ficha["dias90"][number]): string[] {
     });
 }
 
+/** Del 0 al 4 por km relativos al máximo; con actividad pero sin km, 1. */
+function nivel(kmDelPeriodo: number, max: number, actividades: number): number {
+  if (actividades <= 0) return 0;
+  const ratio = max > 0 ? kmDelPeriodo / max : 0;
+  return ratio <= 0.25 ? 1 : ratio <= 0.5 ? 2 : ratio <= 0.75 ? 3 : 4;
+}
+
+/** Los días de la ventana, de más viejo a hoy (hoy de Argentina). */
+function fechasVentana(ahora: Date): string[] {
+  const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: ZONA }).format(ahora);
+  return Array.from({ length: VENTANA_DIAS }, (_, i) => {
+    const d = new Date(`${hoy}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() - (VENTANA_DIAS - 1 - i));
+    return d.toISOString().slice(0, 10);
+  });
+}
+
 /**
  * Los 90 días hasta hoy (hoy de Argentina), también los vacíos. El nivel sigue al mapa de
  * Platenzen: km relativos al día más largo, en cuatro tramos; un día con actividad pero sin
@@ -76,20 +93,56 @@ function renglones(dia: Ficha["dias90"][number]): string[] {
 export function diasPlatenzen(ficha: Ficha, ahora = new Date()): DiaGrilla[] {
   const porFecha = new Map(ficha.dias90.map((d) => [d.date, d]));
   const max = Math.max(0, ...ficha.dias90.map((d) => d.distance));
-  const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: ZONA }).format(ahora);
-  const dias: DiaGrilla[] = [];
-  for (let i = VENTANA_DIAS - 1; i >= 0; i--) {
-    const d = new Date(`${hoy}T00:00:00Z`);
-    d.setUTCDate(d.getUTCDate() - i);
-    const fecha = d.toISOString().slice(0, 10);
+  return fechasVentana(ahora).map((fecha) => {
     const dia = porFecha.get(fecha);
-    if (!dia || dia.count <= 0) {
-      dias.push({ fecha, nivel: 0, leyenda: `Sin actividad el ${fechaLarga(fecha)}` });
-      continue;
+    if (!dia || dia.count <= 0) return { fecha, nivel: 0, leyenda: `Sin actividad el ${fechaLarga(fecha)}` };
+    return {
+      fecha,
+      nivel: nivel(dia.distance, max, dia.count),
+      leyenda: [fechaLarga(fecha), ...renglones(dia)].join("\n"),
+    };
+  });
+}
+
+/**
+ * Las semanas de la ventana (de domingo a sábado, como la grilla), de la más vieja a la
+ * actual, con los km sumados. La leyenda desglosa por deporte: km donde hay distancia y
+ * cantidad de actividades donde no (fútbol, gimnasio).
+ */
+export function semanasPlatenzen(ficha: Ficha, ahora = new Date()): DiaGrilla[] {
+  const porFecha = new Map(ficha.dias90.map((d) => [d.date, d]));
+  const semanas: { fecha: string; km: number; actividades: number; deportes: Map<string, Deporte> }[] = [];
+  for (const fecha of fechasVentana(ahora)) {
+    if (semanas.length === 0 || new Date(`${fecha}T00:00:00Z`).getUTCDay() === 0) {
+      semanas.push({ fecha, km: 0, actividades: 0, deportes: new Map() });
     }
-    const ratio = max > 0 ? dia.distance / max : 0;
-    const nivel = ratio <= 0 ? 1 : ratio <= 0.25 ? 1 : ratio <= 0.5 ? 2 : ratio <= 0.75 ? 3 : 4;
-    dias.push({ fecha, nivel, leyenda: [fechaLarga(fecha), ...renglones(dia)].join("\n") });
+    const semana = semanas[semanas.length - 1];
+    const dia = porFecha.get(fecha);
+    if (!dia || dia.count <= 0) continue;
+    semana.km += dia.distance;
+    semana.actividades += dia.count;
+    for (const [deporte, d] of Object.entries(dia.deportes ?? {})) {
+      const previo = semana.deportes.get(deporte) ?? { actividades: 0, distanciaKm: 0, segundos: 0 };
+      semana.deportes.set(deporte, {
+        actividades: previo.actividades + d.actividades,
+        distanciaKm: previo.distanciaKm + d.distanciaKm,
+        segundos: previo.segundos + d.segundos,
+      });
+    }
   }
-  return dias;
+  const max = Math.max(0, ...semanas.map((s) => s.km));
+  return semanas.map((s) => {
+    const titulo = `Semana del ${fechaLarga(s.fecha)}`;
+    if (s.actividades === 0) return { fecha: s.fecha, nivel: 0, leyenda: `${titulo}\nSin actividad` };
+    const actividades = (n: number) => `${n} ${n === 1 ? "actividad" : "actividades"}`;
+    const detalle =
+      s.deportes.size > 0
+        ? [...s.deportes].map(([deporte, d]) => {
+            const nombre = NOMBRES[deporte] ?? NOMBRES.otra;
+            return d.distanciaKm > 0 ? `${nombre}: ${km(d.distanciaKm)} km` : `${nombre}: ${actividades(d.actividades)}`;
+          })
+        : [`${actividades(s.actividades)}, ${km(s.km)} km`];
+    const total = s.deportes.size > 1 ? [`Total: ${km(s.km)} km`] : [];
+    return { fecha: s.fecha, nivel: nivel(s.km, max, s.actividades), leyenda: [titulo, ...detalle, ...total].join("\n") };
+  });
 }

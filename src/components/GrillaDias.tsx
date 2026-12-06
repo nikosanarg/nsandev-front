@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
 import styles from "./GrillaDias.module.css";
 
-// Grilla de días, como el calendario de GitHub. De pie (en la sidebar): una fila por semana,
-// la más reciente arriba, los días de domingo a sábado de izquierda a derecha y el mes a la
-// izquierda. Acostada (`horizontal`, dentro de un tuit): una columna por semana, la más reciente
-// a la derecha, y el mes arriba. Cada celda tiene un nivel de 0 a 4 y, al pasar el mouse,
+// Grilla vertical de días para la sidebar de escritorio, como el calendario de GitHub pero de
+// pie: una fila por semana (la más reciente arriba), los días de domingo a sábado de izquierda
+// a derecha y el mes a la izquierda. Cada celda tiene un nivel de 0 a 4 y, al pasar el mouse,
 // su leyenda. La usan GitHub y Platenzen; los datos los arma cada uno.
 
 export type DiaGrilla = { fecha: string; nivel: number; leyenda: string };
@@ -61,7 +60,6 @@ type Props = {
   etiqueta: string;
   href: string;
   tono: "azul" | "naranja";
-  horizontal?: boolean;
   /** Lo que va entre el título y la grilla. */
   children?: ReactNode;
 };
@@ -73,16 +71,13 @@ export default function GrillaDias({
   etiqueta,
   href,
   tono,
-  horizontal = false,
   children,
 }: Props) {
-  const recientes = agrupar(dias).slice(-cuantas);
-  // De pie, la más reciente va arriba; acostada, a la derecha.
-  const semanas = horizontal ? recientes : [...recientes].reverse();
+  const semanas = agrupar(dias).slice(-cuantas).reverse();
   if (semanas.length === 0) return null;
   return (
     <a
-      className={`${styles.widget} ${styles[tono]} ${horizontal ? styles.horizontal : ""}`}
+      className={`${styles.widget} ${styles[tono]}`}
       href={href}
       target="_blank"
       rel="noopener noreferrer"
@@ -98,8 +93,7 @@ export default function GrillaDias({
           </span>
         ))}
         {semanas.map((semana, i) => {
-          // La primera semana que se dibuja dice de qué mes es, salvo que ese mes ya tenga la
-          // suya más adelante.
+          // La fila de arriba dice de qué mes es, salvo que ese mes ya tenga su fila abajo.
           const ultimo = semana.dias.findLast(Boolean);
           const delMes = ultimo ? MESES[aFecha(ultimo.fecha).getUTCMonth()] : "";
           const mes = semana.mes || (i === 0 && !semanas.some((s) => s.mes === delMes) ? delMes : "");
@@ -121,6 +115,42 @@ export default function GrillaDias({
             ),
           ];
         })}
+      </span>
+    </a>
+  );
+}
+
+/**
+ * Una sola fila de celdas, con el mismo aspecto que la grilla: para un resumen compacto (por
+ * ejemplo, una celda por semana dentro de un tuit).
+ */
+export function FilaCeldas({
+  celdas,
+  titulo,
+  etiqueta,
+  href,
+  tono,
+}: {
+  celdas: DiaGrilla[];
+  titulo: ReactNode;
+  etiqueta: string;
+  href: string;
+  tono: "azul" | "naranja";
+}) {
+  if (celdas.length === 0) return null;
+  return (
+    <a
+      className={`${styles.widget} ${styles[tono]} ${styles.fila}`}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={etiqueta}
+    >
+      <span className={styles.titulo}>{titulo}</span>
+      <span className={styles.celdasFila}>
+        {celdas.map((c) => (
+          <span key={c.fecha} className={styles.celda} data-nivel={c.nivel} data-leyenda={c.leyenda} />
+        ))}
       </span>
     </a>
   );

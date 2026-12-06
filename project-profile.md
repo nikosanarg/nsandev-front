@@ -1,8 +1,7 @@
 # Project Profile — nsandev-front
 
 **Sitio personal** en nsan.dev: encabezado de perfil, una cronología unificada de proyectos
-y eventos, y dos grillas de actividad (GitHub en la sidebar, Platenzen en su tuit). No es
-un portfolio comercial ni para recruiters.
+y eventos, y dos grillas de actividad en la sidebar (GitHub y Platenzen). No es un portfolio comercial ni para recruiters.
 
 > El [`README.md`](README.md) es la **fuente de verdad del contenido de producto**: qué
 > hace cada proyecto, qué problema resuelve y qué se experimentó técnicamente en él. No se
@@ -19,7 +18,8 @@ Aplicación Next.js estándar en `src/`. Sin backend propio. La página es está
 regenera cada hora (`revalidate` en `src/app/page.tsx`); al regenerarse lee, del lado del
 servidor:
 - La ficha pública de Platenzen (`src/lib/platenzen.ts`): por día de los últimos 90, lo hecho
-  en cada deporte. Va como grilla dentro del tuit de Platenzen; si falla, no aparece.
+  en cada deporte. Va día por día en la sidebar y semana por semana en el tuit de Platenzen;
+  si falla, no aparece.
 - Las contribuciones de GitHub por día (`src/components/ContribucionesGithub.tsx`), de una
   API pública que no trae repositorios. Si falla, la grilla de la sidebar no aparece.
 
