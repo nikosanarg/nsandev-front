@@ -1,4 +1,6 @@
 .widget {
+  /* Tan ancha como la grilla, no como la sidebar. */
+  align-self: flex-start;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -88,26 +90,4 @@
 
 .celda[data-nivel="4"] {
   background: #9dbdf2;
-}
-
-.leyenda {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 3px;
-  font-size: 9px;
-  color: var(--fg-tenue);
-}
-
-.leyenda .celda {
-  width: 9px;
-  height: 9px;
-}
-
-.leyenda .celda:first-of-type {
-  margin-left: 3px;
-}
-
-.leyenda .celda:last-of-type {
-  margin-right: 3px;
 }

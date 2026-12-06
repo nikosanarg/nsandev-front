@@ -102,7 +102,7 @@ export default async function ContribucionesGithub() {
     >
       <span className={styles.titulo}>
         <IconoGithub size={14} />
-        Contribuciones en los últimos 6 meses
+        Colaboraciones en GitHub
       </span>
       <span className={styles.grilla}>
         <span />
@@ -136,13 +136,6 @@ export default async function ContribucionesGithub() {
             ),
           ];
         })}
-      </span>
-      <span className={styles.leyenda} aria-hidden>
-        Menos
-        {[0, 1, 2, 3, 4].map((n) => (
-          <span key={n} className={styles.celda} data-nivel={n} />
-        ))}
-        Más
       </span>
     </a>
   );
