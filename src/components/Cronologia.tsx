@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { ItemCronologia } from "@/contenido/cronologia";
 import { Badges, tono } from "./Badge";
 import Carrusel from "./Carrusel";
@@ -6,7 +7,15 @@ import { IconoDiscord } from "./Iconos";
 import styles from "./Cronologia.module.css";
 
 // Cada ítem es un tuit del proyecto: logo, nombre, texto corto, badges y vista previa.
-export default function Cronologia({ items }: { items: ItemCronologia[] }) {
+// `adjuntos` agrega algo vivo al tuit de un ítem, por su id (por ejemplo, la actividad de
+// Platenzen); va entre los badges y la vista previa.
+export default function Cronologia({
+  items,
+  adjuntos = {},
+}: {
+  items: ItemCronologia[];
+  adjuntos?: Record<string, ReactNode>;
+}) {
   const visibles = items.filter((item) => !item.oculto && item.texto.trim() && item.nombre.trim());
   return (
     <ol className={styles.lista} aria-label="Cronología">
@@ -41,6 +50,7 @@ export default function Cronologia({ items }: { items: ItemCronologia[] }) {
                     ))}
                   </div>
                 )}
+                {adjuntos[item.id]}
                 {vista && fotos.length > 1 && (
                   // Con varias fotos, el enlace queda sólo en el sitio: botones adentro de un
                   // enlace no son accesibles.

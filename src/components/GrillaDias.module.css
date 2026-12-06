@@ -106,3 +106,22 @@
 .naranja .celda[data-nivel="4"] {
   background: #ffa05c;
 }
+
+/* Acostada, dentro de un tuit: una columna por semana y el mes arriba. Los hijos llegan en el
+   mismo orden (rótulo y siete días por semana), así que alcanza con que fluyan por columna. */
+.horizontal {
+  margin-top: 8px;
+  background: rgba(237, 237, 237, 0.04);
+}
+
+.horizontal .grilla {
+  justify-content: start;
+  grid-auto-flow: column;
+  grid-template-rows: 12px repeat(7, 12px);
+  grid-template-columns: 14px;
+  grid-auto-columns: 12px;
+}
+
+.horizontal .mes {
+  white-space: nowrap;
+}

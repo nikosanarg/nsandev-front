@@ -1,11 +1,11 @@
 import { fechaLarga, type DiaGrilla } from "@/components/GrillaDias";
 
 // La ficha pública de Platenzen (platenzen.com/hero/nsande), leída en el servidor. Es la misma
-// que ve cualquiera en Platenzen: números agregados y, por día, lo hecho en cada deporte, sin
-// horas, nombres de salidas ni mapas. La publica el navegador del dueño cada vez que abre
-// Platenzen; la API pone al día la racha y los 90 días al servirla.
+// que ve cualquiera en Platenzen; de ella se usan los 90 días: por día, lo hecho en cada
+// deporte, sin horas, nombres de salidas ni mapas. La publica el navegador del dueño cada vez
+// que abre Platenzen.
 //
-// Se regenera con la página (cada hora). Si no se puede leer, los widgets no se muestran.
+// Se regenera con la página (cada hora). Si no se puede leer, la grilla no se muestra.
 const FICHA = "https://platenzen.com/api/club/corredores/nsande";
 const ZONA = "America/Argentina/Buenos_Aires";
 const VENTANA_DIAS = 90;
@@ -13,12 +13,8 @@ const VENTANA_DIAS = 90;
 type Deporte = { actividades: number; distanciaKm: number; segundos: number };
 
 type Ficha = {
-  totales: { rachaSemanas: number };
-  ultimos90: { distanciaKm: number; actividades: number; ritmoSegKm: number | null };
   dias90: { date: string; count: number; distance: number; deportes?: Record<string, Deporte> }[];
 };
-
-export type DatoPlatenzen = { etiqueta: string; valor: string };
 
 const NOMBRES: Record<string, string> = {
   running: "Running",
@@ -30,14 +26,12 @@ const NOMBRES: Record<string, string> = {
   otra: "Otra actividad",
 };
 
-const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
-
 export async function leerFicha(): Promise<Ficha | null> {
   try {
     const res = await fetch(FICHA, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(4000) });
     if (!res.ok) return null;
     const ficha = (await res.json())?.data?.ficha as Ficha | undefined;
-    if (!ficha || num(ficha.ultimos90?.distanciaKm) === null || !Array.isArray(ficha.dias90)) return null;
+    if (!ficha || !Array.isArray(ficha.dias90)) return null;
     return ficha;
   } catch {
     return null;
@@ -55,19 +49,6 @@ function duracion(segundos: number) {
   const minutos = Math.round(segundos / 60);
   if (minutos < 60) return `${minutos} min`;
   return `${Math.floor(minutos / 60)} h ${String(minutos % 60).padStart(2, "0")} min`;
-}
-
-/** Los números del widget: los mismos que el ranking de Platenzen. */
-export function datosPlatenzen(ficha: Ficha): DatoPlatenzen[] {
-  const { distanciaKm, actividades, ritmoSegKm } = ficha.ultimos90;
-  const datos = [
-    { etiqueta: "Km en 90 días", valor: km(Math.round(distanciaKm)) },
-    { etiqueta: "Salidas", valor: String(actividades) },
-  ];
-  if (ritmoSegKm && ritmoSegKm > 0) datos.push({ etiqueta: "Ritmo medio", valor: ritmo(ritmoSegKm) });
-  const racha = num(ficha.totales?.rachaSemanas);
-  if (racha) datos.push({ etiqueta: "Racha", valor: `${racha} ${racha === 1 ? "semana" : "semanas"}` });
-  return datos;
 }
 
 /** Un renglón por deporte: running con km y ritmo, lo que no tiene distancia con su duración. */

@@ -7,7 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # AGENTS.md — nsandev-front
 
 Sitio personal en nsan.dev (Next.js + React + TypeScript). Estética cercana a X: un
-encabezado de perfil, una cronología de proyectos y eventos, y dos widgets de actividad. No es
+encabezado de perfil, una cronología de proyectos y eventos, y dos grillas de actividad. No es
 un portfolio para recruiters. Principio rector: menos es más.
 
 ## Harness de ingeniería

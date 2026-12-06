@@ -4,9 +4,8 @@ import CajaContacto from "@/components/CajaContacto";
 import Cronologia from "@/components/Cronologia";
 import Encabezado from "@/components/Encabezado";
 import GrillaGithub from "@/components/GrillaGithub";
-import WidgetPlatenzen from "@/components/WidgetPlatenzen";
 import { cronologia } from "@/contenido/cronologia";
-import { datosPlatenzen, leerFicha } from "@/lib/platenzen";
+import { leerFicha } from "@/lib/platenzen";
 import styles from "./page.module.css";
 
 // Lo condicional se decide con las variables del servidor: sin configurar, ni se monta.
@@ -23,19 +22,20 @@ export default async function Home() {
         <Encabezado />
 
         <section className={styles.banners} aria-label="Actividad">
-          {fichaPlatenzen && <WidgetPlatenzen datos={datosPlatenzen(fichaPlatenzen)} />}
           <GrillaGithub />
         </section>
 
         {hayContacto && <CajaContacto />}
 
-        <Cronologia items={cronologia} />
+        <Cronologia
+          items={cronologia}
+          adjuntos={fichaPlatenzen ? { platenzen: <ActividadPlatenzen ficha={fichaPlatenzen} /> } : {}}
+        />
       </main>
 
       <aside className={styles.lateral} aria-label="Actividad">
         <div className={styles.lateralFijo}>
           <ContribucionesGithub />
-          {fichaPlatenzen && <ActividadPlatenzen ficha={fichaPlatenzen} />}
         </div>
       </aside>
     </div>

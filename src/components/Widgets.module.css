@@ -39,35 +39,3 @@
   aspect-ratio: 663 / 73;
   margin-left: calc(-100% * 351 / 312);
 }
-
-.platenzen {
-  padding: 14px 16px;
-}
-
-.rotulo {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 12px;
-  color: var(--fg-tenue);
-}
-
-.datos {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-.compacto .datos {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.dato dt {
-  font-size: 12px;
-  color: var(--fg-tenue);
-}
-
-.dato dd {
-  font-size: 18px;
-  font-weight: 600;
-}
-
