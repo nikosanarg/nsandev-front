@@ -1,0 +1,113 @@
+.widget {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(237, 237, 237, 0.03);
+}
+
+.widget:hover,
+.widget:focus-visible {
+  background: rgba(237, 237, 237, 0.05);
+}
+
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fg-tenue);
+}
+
+/* Una fila por semana: el mes a la izquierda y los siete días. */
+.grilla {
+  display: grid;
+  justify-content: center;
+  grid-template-columns: 30px repeat(7, 14px);
+  grid-auto-rows: 14px;
+  gap: 4px;
+  align-items: center;
+}
+
+.dia,
+.mes {
+  font-size: 10px;
+  line-height: 1;
+  color: var(--fg-tenue);
+}
+
+.dia {
+  text-align: center;
+}
+
+.celda {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: rgba(237, 237, 237, 0.06);
+}
+
+/* Al pasar por una celda: cuántas contribuciones hubo ese día, en un globo arriba. */
+.celda[data-leyenda] {
+  position: relative;
+}
+
+.celda[data-leyenda]:hover {
+  outline: 1px solid rgba(237, 237, 237, 0.6);
+}
+
+.celda[data-leyenda]:hover::after {
+  content: attr(data-leyenda);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--foreground);
+  background: #2b2f38;
+  pointer-events: none;
+}
+
+.celda[data-nivel="1"] {
+  background: #2a4d85;
+}
+
+.celda[data-nivel="2"] {
+  background: #3f6bb0;
+}
+
+.celda[data-nivel="3"] {
+  background: #5c8ad6;
+}
+
+.celda[data-nivel="4"] {
+  background: #9dbdf2;
+}
+
+.leyenda {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+  font-size: 9px;
+  color: var(--fg-tenue);
+}
+
+.leyenda .celda {
+  width: 9px;
+  height: 9px;
+}
+
+.leyenda .celda:first-of-type {
+  margin-left: 3px;
+}
+
+.leyenda .celda:last-of-type {
+  margin-right: 3px;
+}
