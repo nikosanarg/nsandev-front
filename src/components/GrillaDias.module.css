@@ -1,6 +1,4 @@
 .widget {
-  /* Tan ancha como la grilla, no como la sidebar. */
-  align-self: flex-start;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -26,9 +24,9 @@
 .grilla {
   display: grid;
   justify-content: center;
-  grid-template-columns: 30px repeat(7, 14px);
-  grid-auto-rows: 14px;
-  gap: 4px;
+  grid-template-columns: 30px repeat(7, 12px);
+  grid-auto-rows: 12px;
+  gap: 3px;
   align-items: center;
 }
 
@@ -45,13 +43,13 @@
 
 .celda {
   display: block;
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
   border-radius: 3px;
   background: rgba(237, 237, 237, 0.06);
 }
 
-/* Al pasar por una celda: cuántas contribuciones hubo ese día, en un globo arriba. */
+/* Al pasar por una celda: qué hubo ese día, en un globo arriba. Puede tener varios renglones. */
 .celda[data-leyenda] {
   position: relative;
 }
@@ -70,24 +68,41 @@
   padding: 4px 8px;
   border-radius: 6px;
   font-size: 12px;
-  white-space: nowrap;
+  white-space: pre;
   color: var(--foreground);
   background: #2b2f38;
   pointer-events: none;
 }
 
-.celda[data-nivel="1"] {
+/* Cuatro niveles por tono: azul para GitHub, naranja para Platenzen (los de cada sitio). */
+.azul .celda[data-nivel="1"] {
   background: #2a4d85;
 }
 
-.celda[data-nivel="2"] {
+.azul .celda[data-nivel="2"] {
   background: #3f6bb0;
 }
 
-.celda[data-nivel="3"] {
+.azul .celda[data-nivel="3"] {
   background: #5c8ad6;
 }
 
-.celda[data-nivel="4"] {
+.azul .celda[data-nivel="4"] {
   background: #9dbdf2;
+}
+
+.naranja .celda[data-nivel="1"] {
+  background: #6b3414;
+}
+
+.naranja .celda[data-nivel="2"] {
+  background: #a0501c;
+}
+
+.naranja .celda[data-nivel="3"] {
+  background: #d96d24;
+}
+
+.naranja .celda[data-nivel="4"] {
+  background: #ffa05c;
 }

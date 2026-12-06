@@ -58,7 +58,7 @@
 }
 
 .compacto .datos {
-  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .dato dt {
@@ -69,4 +69,13 @@
 .dato dd {
   font-size: 18px;
   font-weight: 600;
+}
+
+/* Los números dentro de la grilla de Platenzen, en la sidebar. */
+.datosGrilla .datos {
+  gap: 8px 16px;
+}
+
+.datosGrilla .dato dd {
+  font-size: 15px;
 }

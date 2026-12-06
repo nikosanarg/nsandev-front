@@ -15,13 +15,18 @@ un portfolio comercial ni para recruiters.
 
 ## Arquitectura
 
-Aplicación Next.js estándar en `src/`. Sin backend propio. Dos piezas de servidor, las dos opcionales y por variable de entorno:
-- `PLATENZEN_RESUMEN_URL`: URL que devuelve `{ datos: [{ etiqueta, valor }] }` (2 a 4).
-  `/api/platenzen` la valida; sin ella, o si falla, el widget no aparece.
-- `CONTACTO_WEBHOOK_URL`: webhook que recibe los mensajes de la caja de contacto como
-  `{ content }`. Sin ella, la caja no aparece.
+Aplicación Next.js estándar en `src/`. Sin backend propio. La página es estática y se
+regenera cada hora (`revalidate` en `src/app/page.tsx`); al regenerarse lee, del lado del
+servidor:
+- La ficha pública de Platenzen (`src/lib/platenzen.ts`): números de 90 días y, por día, lo
+  hecho en cada deporte. Si falla, sus widgets no aparecen.
+- Las contribuciones de GitHub por día (`src/components/ContribucionesGithub.tsx`), de una
+  API pública que no trae repositorios. Si falla, la grilla de la sidebar no aparece.
 
-Las dos se leen al construir la página (es estática): cambiarlas pide un deploy nuevo.
+Una pieza opcional por variable de entorno:
+- `CONTACTO_WEBHOOK_URL`: webhook que recibe los mensajes de la caja de contacto como
+  `{ content }`. Sin ella, la caja no aparece. Se lee al construir: cambiarla pide un deploy
+  nuevo.
 
 ---
 

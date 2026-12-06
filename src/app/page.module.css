@@ -17,17 +17,24 @@
   gap: 16px;
 }
 
+/* Tan ancha como sus widgets (los números de Platenzen marcan el ancho), no más. */
 .lateral {
-  flex: 0 0 300px;
+  flex: 0 0 auto;
   padding-top: 16px;
 }
 
 .lateralFijo {
-  position: sticky;
-  top: 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+/* Fija al scrollear sólo si entra entera: si no, lo de abajo quedaría inalcanzable. */
+@media (min-height: 940px) {
+  .lateralFijo {
+    position: sticky;
+    top: 16px;
+  }
 }
 
 /* Mobile: los widgets van como banners después de la bio, y la sidebar no existe. */

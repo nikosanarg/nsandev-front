@@ -1,3 +1,4 @@
+import ActividadPlatenzen from "@/components/ActividadPlatenzen";
 import ContribucionesGithub from "@/components/ContribucionesGithub";
 import CajaContacto from "@/components/CajaContacto";
 import Cronologia from "@/components/Cronologia";
@@ -5,23 +6,24 @@ import Encabezado from "@/components/Encabezado";
 import GrillaGithub from "@/components/GrillaGithub";
 import WidgetPlatenzen from "@/components/WidgetPlatenzen";
 import { cronologia } from "@/contenido/cronologia";
+import { datosPlatenzen, leerFicha } from "@/lib/platenzen";
 import styles from "./page.module.css";
 
 // Lo condicional se decide con las variables del servidor: sin configurar, ni se monta.
-const hayPlatenzen = Boolean(process.env.PLATENZEN_RESUMEN_URL);
 const hayContacto = Boolean(process.env.CONTACTO_WEBHOOK_URL);
 
-// La grilla de contribuciones de la sidebar se lee de GitHub: la página se regenera cada hora.
+// Las grillas de la sidebar se leen de GitHub y de Platenzen: la página se regenera cada hora.
 export const revalidate = 3600;
 
-export default function Home() {
+export default async function Home() {
+  const fichaPlatenzen = await leerFicha();
   return (
     <div className={styles.pagina}>
       <main className={styles.principal}>
         <Encabezado />
 
         <section className={styles.banners} aria-label="Actividad">
-          {hayPlatenzen && <WidgetPlatenzen compacto />}
+          {fichaPlatenzen && <WidgetPlatenzen datos={datosPlatenzen(fichaPlatenzen)} />}
           <GrillaGithub />
         </section>
 
@@ -32,7 +34,7 @@ export default function Home() {
 
       <aside className={styles.lateral} aria-label="Actividad">
         <div className={styles.lateralFijo}>
-          {hayPlatenzen && <WidgetPlatenzen />}
+          {fichaPlatenzen && <ActividadPlatenzen ficha={fichaPlatenzen} />}
           <ContribucionesGithub />
         </div>
       </aside>
