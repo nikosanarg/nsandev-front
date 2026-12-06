@@ -38,3 +38,8 @@ Astrohooks es una web educativa de astronomia que transforma conceptos abstracto
 
 ## Nota de integracion en esta web Next
 Sagitar.io y Astrohooks quedan incorporados al portfolio como productos listos para integracion de ejecucion dentro de esta misma web. La integracion tecnica de runtime sera realizada por otros agentes en una etapa posterior.
+
+## Ideas a futuro
+- **v2 con constelaciones.** Un rediseño del sitio alrededor del cielo estrellado del banner: proyectos o temas
+  como estrellas unidas en constelaciones, en la línea de la imagen para compartir (`src/app/opengraph-image.jpg`).
+  Idea del dueño, sin diseño ni fecha.
