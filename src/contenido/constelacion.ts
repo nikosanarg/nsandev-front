@@ -1,0 +1,230 @@
+// Contenido de la constelación: cada proyecto o evento es una estrella y al tocarla abre una
+// card con su texto, badges, enlaces, imágenes y, si los hay, sus bundles. Los datos salen de
+// lo que ya publicaba el sitio y del README; no se inventan fechas ni datos: lo que no se sabe,
+// no se muestra.
+//
+// El dibujo no es una línea de tiempo: es la historia ramificada que eligió el dueño. Nace en
+// Dale Aceptar (abajo a la izquierda), se abre hacia SantanDev, Astrohooks y Sagitario, los dos
+// últimos confluyen en Grupo Kaizen, de ahí sale el rombo con Valle Verde, Taboo y TutiPoker, y
+// de TutiPoker las ramas de SoGa y Platenzen.
+//
+// Un ítem con `oculto: true` no aparece hasta que se saque esa línea.
+
+export type Enlace = { href: string; etiqueta: string };
+
+export type Imagen = { src: string; alt: string };
+
+export type Bundle = { nombre: string; href: string; imagen: string };
+
+/**
+ * Posición en el cielo, de 0 a 1 dentro del área libre: `x`/`y` en pantallas apaisadas y
+ * `px`/`py` en las verticales (celular).
+ */
+export type Posicion = { x: number; y: number; px: number; py: number };
+
+export type Estrella = {
+  id: string;
+  nombre: string;
+  /** Logo del proyecto. Sin logo, los eventos de YouTube llevan su ícono (`youtube`). */
+  logo?: string;
+  youtube?: boolean;
+  /** Una o dos frases. */
+  texto: string;
+  /** Año, tal como se muestra. Sin año, no se muestra. */
+  fecha?: string;
+  /** Badges: los que comparten nombre comparten color (ver `coloresBadge`). */
+  badges: string[];
+  /** 1: producto en producción (la más brillante); 2: finalizado o abandonado; 3: evento. */
+  brillo: 1 | 2 | 3;
+  enlaces: Enlace[];
+  /**
+   * Carrusel de la card. La primera es la imagen para compartir (Open Graph) del sitio del
+   * proyecto, copiada en `public/assets/og`; las demás son capturas.
+   */
+  imagenes?: Imagen[];
+  /** Proyectos viejos servidos desde `public/bundles`: una captura y el enlace para abrirlos. */
+  bundles?: Bundle[];
+  pos: Posicion;
+  oculto?: boolean;
+};
+
+/**
+ * Tono (0-360) de cada badge, en las cards y en el perfil. Los que dicen lo mismo con otra
+ * palabra comparten tono (Juego y Gaming, Herramienta y Builder, Charla y Orador). Uno sin
+ * tono va en gris (como "Finalizado").
+ */
+export const coloresBadge: Record<string, number> = {
+  Poker: 355,
+  Charla: 315,
+  Orador: 315,
+  IA: 290,
+  Juego: 260,
+  Gaming: 260,
+  Herramienta: 225,
+  Builder: 225,
+  Comunidad: 195,
+  Gestión: 165,
+  "En producción": 125,
+  Ciencia: 80,
+  Educación: 50,
+  Concurso: 35,
+  Deporte: 15,
+};
+
+/** Badges del perfil, en la barra de arriba. */
+export const badgesPerfil = ["IA", "Gaming", "Ciencia", "Orador", "Builder"];
+
+export const estrellas: Estrella[] = [
+  {
+    id: "soga",
+    nombre: "SoGa",
+    logo: "/assets/logos/soga.png",
+    texto: "Un juego social 3D en el navegador, ambientado en La Plata. «Si la vida fuera una simulación…»",
+    fecha: "2026",
+    badges: ["Juego", "En producción"],
+    brillo: 1,
+    enlaces: [
+      { href: "https://soga.lol", etiqueta: "soga.lol" },
+      { href: "https://discord.gg/z9bENeeb3u", etiqueta: "Discord" },
+    ],
+    imagenes: [
+      { src: "/assets/og/soga.webp", alt: "SoGa, la imagen con la que se comparte soga.lol" },
+      { src: "/assets/projects/soga-catedral.webp", alt: "La Catedral de La Plata en SoGa, con el personaje en la explanada" },
+      { src: "/assets/projects/soga-museo-paseo.webp", alt: "El Museo de La Plata entero desde el Paseo del Bosque" },
+      { src: "/assets/projects/soga-home-mate.webp", alt: "El inicio de SoGa: el personaje tomando mate en la vereda" },
+    ],
+    pos: { x: 0.82, y: 0.06, px: 0.22, py: 0.03 },
+  },
+  {
+    id: "platenzen",
+    nombre: "Platenzen",
+    logo: "/assets/logos/platenzen.png",
+    texto: "Un dashboard de running: el historial de actividad convertido en progreso, objetivos y constancia.",
+    fecha: "2026",
+    badges: ["Deporte", "Herramienta", "En producción"],
+    brillo: 1,
+    enlaces: [{ href: "https://platenzen.com", etiqueta: "platenzen.com" }],
+    imagenes: [{ src: "/assets/projects/platenzen.webp", alt: "Platenzen" }],
+    pos: { x: 0.95, y: 0.54, px: 0.84, py: 0.14 },
+  },
+  {
+    id: "tutipoker",
+    nombre: "TutiPoker + Tuxon",
+    logo: "/assets/logos/tutipoker.png",
+    texto: "Una academia de poker por niveles, ahora con Tuxon: entrenar decisiones con feedback en cada mano.",
+    fecha: "2025",
+    badges: ["Poker", "Educación", "En producción"],
+    brillo: 1,
+    enlaces: [{ href: "https://tutipoker.com", etiqueta: "tutipoker.com" }],
+    imagenes: [
+      { src: "/assets/og/tutipoker.webp", alt: "TutiPoker, la imagen con la que se comparte tutipoker.com" },
+      { src: "/assets/projects/tuxon-mesa-river.webp", alt: "Mesa de Tuxon en el river: el jugador decide entre fold, check o apostar" },
+      { src: "/assets/projects/tuxon-mesa-flop.webp", alt: "Mesa de Tuxon en el flop, con la racha de decisiones correctas" },
+    ],
+    pos: { x: 0.68, y: 0.42, px: 0.56, py: 0.32 },
+  },
+  {
+    id: "valleverde",
+    nombre: "Valle Verde",
+    logo: "/assets/logos/valleverde.png",
+    texto: "La plataforma de gestión de una ONG: paneles por área y acceso por rol.",
+    fecha: "2024",
+    badges: ["Gestión", "Herramienta", "En producción"],
+    brillo: 1,
+    enlaces: [{ href: "https://valleverde.ar", etiqueta: "valleverde.ar" }],
+    imagenes: [{ src: "/assets/og/valleverde.webp", alt: "Valle Verde, la imagen con la que se comparte valleverde.ar" }],
+    pos: { x: 0.45, y: 0.33, px: 0.2, py: 0.47 },
+  },
+  {
+    id: "mundokaizen",
+    nombre: "Grupo Kaizen (haxball)",
+    logo: "/assets/logos/mundokaizen.png",
+    texto: "La comunidad de Futsal x3 + !elo en Haxball, con sus canales y rankings en un solo lugar.",
+    fecha: "2020",
+    badges: ["Comunidad", "Juego", "En producción"],
+    brillo: 1,
+    enlaces: [
+      { href: "https://mundokaizen.org", etiqueta: "mundokaizen.org" },
+      { href: "https://discord.gg/Gfrq4jvFSX", etiqueta: "Discord" },
+    ],
+    imagenes: [{ src: "/assets/og/mundokaizen.webp", alt: "MundoKaizen, la imagen con la que se comparte mundokaizen.org" }],
+    pos: { x: 0.34, y: 0.76, px: 0.64, py: 0.66 },
+  },
+  {
+    id: "taboo",
+    nombre: "Taboo",
+    logo: "/assets/logos/taboo.png",
+    texto: "Consultas y confesiones, públicas o anónimas, con la respuesta de la comunidad y una oficial asistida por IA.",
+    fecha: "2024",
+    badges: ["Comunidad", "Finalizado"],
+    brillo: 2,
+    enlaces: [],
+    pos: { x: 0.58, y: 0.86, px: 0.88, py: 0.53 },
+  },
+  {
+    id: "astrohooks",
+    nombre: "Astrohooks",
+    logo: "/assets/logos/astrohooks.png",
+    texto: "Una web educativa de astronomía que transforma conceptos abstractos en práctica visual e interactiva.",
+    fecha: "2020",
+    badges: ["Ciencia", "Educación", "Finalizado"],
+    brillo: 2,
+    enlaces: [],
+    bundles: [{ nombre: "Astrohooks", href: "/bundles/astrohooks/index.html", imagen: "/assets/projects/astrohooks.webp" }],
+    pos: { x: 0.2, y: 0.6, px: 0.32, py: 0.8 },
+  },
+  {
+    id: "sagitario",
+    nombre: "Sagitario",
+    logo: "/assets/logos/sagitario.png",
+    texto: "Un juego/simulador 2D de física espacial donde la jugabilidad emerge de gravedad, trayectorias, colisiones y eventos del entorno.",
+    fecha: "2019",
+    badges: ["Juego", "Ciencia", "Finalizado"],
+    brillo: 2,
+    enlaces: [],
+    bundles: [
+      { nombre: "Sagitario", href: "/bundles/sagitario/index.html", imagen: "/assets/projects/sagitario.webp" },
+      { nombre: "Sagitar.io", href: "/bundles/sagitar-io/index.html", imagen: "/assets/projects/sagitar-io.webp" },
+    ],
+    pos: { x: 0.19, y: 0.94, px: 0.56, py: 0.92 },
+  },
+  {
+    id: "santandev",
+    nombre: "SantanDev",
+    youtube: true,
+    texto: "Charla sobre experimentos A/B: cómo funcionan en el desarrollo web y en sistemas reales.",
+    fecha: "2022",
+    badges: ["Charla"],
+    brillo: 3,
+    enlaces: [{ href: "https://www.youtube.com/watch?v=Yxdsu-RWsPc", etiqueta: "youtube.com" }],
+    imagenes: [{ src: "https://img.youtube.com/vi/Yxdsu-RWsPc/hqdefault.jpg", alt: "Charla sobre experimentos A/B en SantanDev 2022" }],
+    pos: { x: 0.08, y: 0.4, px: 0.06, py: 0.62 },
+  },
+  {
+    id: "dale-aceptar",
+    nombre: "Dale Aceptar",
+    youtube: true,
+    texto: "Primer puesto, individual avanzado, con JodaloK: un videojuego hecho en Alice. Último año de la secundaria.",
+    fecha: "2013",
+    badges: ["Concurso", "Juego"],
+    brillo: 3,
+    enlaces: [{ href: "https://www.youtube.com/watch?v=rAozYkxoGSo", etiqueta: "youtube.com" }],
+    imagenes: [{ src: "https://img.youtube.com/vi/rAozYkxoGSo/hqdefault.jpg", alt: "Gameplay de JodaloK, Dale Aceptar 2013" }],
+    pos: { x: 0.03, y: 0.95, px: 0.06, py: 0.9 },
+  },
+];
+
+/** Las líneas de la constelación. Las que tocan una estrella de brillo 2 o 3 van punteadas. */
+export const trazos: [string, string][] = [
+  ["dale-aceptar", "santandev"],
+  ["dale-aceptar", "astrohooks"],
+  ["dale-aceptar", "sagitario"],
+  ["astrohooks", "mundokaizen"],
+  ["sagitario", "mundokaizen"],
+  ["mundokaizen", "valleverde"],
+  ["mundokaizen", "taboo"],
+  ["valleverde", "tutipoker"],
+  ["taboo", "tutipoker"],
+  ["tutipoker", "soga"],
+  ["tutipoker", "platenzen"],
+];

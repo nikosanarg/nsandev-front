@@ -1,0 +1,460 @@
+.universo {
+  --luz: #dce6ff;
+  --tenue: #9aa6c4;
+  --noche: #06070c;
+  --panel: rgba(8, 14, 34, 0.92);
+  --borde: rgba(180, 200, 255, 0.16);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--noche);
+}
+
+.cielo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* La barra de perfil */
+
+.perfil {
+  position: fixed;
+  z-index: 3;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  left: 14px;
+  right: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  padding: 14px 20px;
+  background: rgba(8, 11, 24, 0.6);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  transition: right 0.3s ease;
+}
+
+.perfilConCard {
+  right: 438px;
+}
+
+.perfilConCard :global(p) {
+  max-width: 340px;
+}
+
+/* La constelación */
+
+.frente {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.trazos {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.estrella {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 0;
+  background: none;
+  color: #ededed;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.disco {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(183, 200, 255, 0.22) 0, rgba(183, 200, 255, 0.08) 42%, rgba(183, 200, 255, 0) 70%);
+  transition: transform 0.2s;
+}
+
+.disco img {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(183, 200, 255, 0.55)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.35));
+}
+
+.b1 .disco {
+  width: 92px;
+  height: 92px;
+}
+
+.b2 .disco {
+  width: 62px;
+  height: 62px;
+  opacity: 0.7;
+}
+
+.b2 .disco img {
+  width: 36px;
+  height: 36px;
+  filter: saturate(0.6) drop-shadow(0 0 8px rgba(183, 200, 255, 0.4));
+}
+
+.b3 .disco {
+  width: 40px;
+  height: 40px;
+}
+
+.b3 .disco svg {
+  filter: drop-shadow(0 0 6px rgba(255, 60, 80, 0.45));
+}
+
+/* Valle Verde brilla sólo por el borde de su círculo, no por dentro. */
+.estrella[data-id="valleverde"] .disco img {
+  border-radius: 50%;
+  filter: drop-shadow(0 0 3px rgba(183, 200, 255, 0.25));
+  box-shadow: 0 0 12px 1px rgba(183, 200, 255, 0.5);
+}
+
+.nombre {
+  display: grid;
+  justify-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--luz);
+  white-space: nowrap;
+  text-shadow: 0 1px 8px var(--noche);
+}
+
+.nombre small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--tenue);
+}
+
+.b3 .nombre {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--tenue);
+}
+
+.estrella:hover .disco,
+.estrella:focus-visible .disco {
+  transform: scale(1.1);
+}
+
+.estrella:focus-visible {
+  outline: 2px solid var(--luz);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.estrella[aria-pressed="true"] .disco {
+  transform: scale(1.14);
+}
+
+.estrella[aria-pressed="true"] .nombre {
+  color: #fff;
+}
+
+/* La card */
+
+.card {
+  position: fixed;
+  z-index: 4;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  width: min(408px, calc(100vw - 32px));
+  padding: 24px;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s ease, opacity 0.3s;
+}
+
+.cerrada {
+  transform: translateX(calc(100% + 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cerrar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(220, 230, 255, 0.08);
+  color: #ededed;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 36px;
+}
+
+.cabecera img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.inicial {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: rgba(220, 230, 255, 0.06);
+}
+
+.cabecera h2 {
+  font: 400 28px/1.1 var(--font-faculty-glyphic), Georgia, serif;
+  color: #fff;
+}
+
+.fecha {
+  font-size: 14px;
+  color: var(--tenue);
+}
+
+.texto {
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.badges {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.badges li {
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: hsl(var(--h, 0) var(--s, 70%) 82%);
+  background: hsl(var(--h, 0) var(--s, 45%) 28% / 0.8);
+}
+
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.enlaces a {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(220, 230, 255, 0.1);
+  color: var(--luz);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.enlaces a:hover {
+  background: rgba(220, 230, 255, 0.18);
+}
+
+.carrusel {
+  position: relative;
+  margin-top: 22px;
+}
+
+.pista {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  border-radius: 14px;
+  scrollbar-width: none;
+}
+
+.pista::-webkit-scrollbar {
+  display: none;
+}
+
+/* Proporción de las imágenes para compartir (1200 × 630); las capturas 16:9 se recortan apenas. */
+.pista img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border-radius: 14px;
+  scroll-snap-align: start;
+  background: rgba(220, 230, 255, 0.06);
+}
+
+.flecha {
+  position: absolute;
+  top: calc(50% - 22px);
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(6, 7, 12, 0.6);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.anterior {
+  left: 8px;
+}
+
+.siguiente {
+  right: 8px;
+}
+
+.puntos {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.puntos button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(220, 230, 255, 0.25);
+  cursor: pointer;
+}
+
+.puntos button[aria-current="true"] {
+  background: var(--luz);
+}
+
+.bundles {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.bundle {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: rgba(220, 230, 255, 0.04);
+  color: var(--luz);
+}
+
+.bundle:hover {
+  border-color: rgba(180, 200, 255, 0.4);
+}
+
+.bundle img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+
+.bundle span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bundle b {
+  color: #fff;
+  font-size: 15px;
+}
+
+@media (max-width: 700px) {
+  .perfil {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    left: 8px;
+    right: 8px;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .perfilConCard {
+    right: 8px;
+  }
+
+  .card {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: 58vh;
+  }
+
+  .cerrada {
+    transform: translateY(calc(100% + 24px));
+  }
+
+  .b1 .disco {
+    width: 62px;
+    height: 62px;
+  }
+
+  .b1 .disco img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .b3 .disco {
+    width: 34px;
+    height: 34px;
+  }
+
+  .b3 .disco svg {
+    width: 20px;
+    height: auto;
+  }
+
+  .nombre {
+    font-size: 13px;
+  }
+
+  .nombre small {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .disco,
+  .perfil {
+    transition: none;
+  }
+}

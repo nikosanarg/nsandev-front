@@ -1,44 +1,22 @@
-import { GrillaPlatenzen, SemanasPlatenzen } from "@/components/ActividadPlatenzen";
-import ContribucionesGithub from "@/components/ContribucionesGithub";
-import CajaContacto from "@/components/CajaContacto";
-import Cronologia from "@/components/Cronologia";
-import Encabezado from "@/components/Encabezado";
-import GrillaGithub from "@/components/GrillaGithub";
-import { cronologia } from "@/contenido/cronologia";
-import { leerFicha } from "@/lib/platenzen";
-import styles from "./page.module.css";
+import Perfil from "@/components/Perfil";
+import Universo from "@/components/Universo";
+import { estrellas, trazos } from "@/contenido/constelacion";
+import { leerContribuciones } from "@/lib/github";
+import { diasPlatenzen, leerFicha } from "@/lib/platenzen";
 
-// Lo condicional se decide con las variables del servidor: sin configurar, ni se monta.
-const hayContacto = Boolean(process.env.CONTACTO_WEBHOOK_URL);
-
-// Las grillas de la sidebar se leen de GitHub y de Platenzen: la página se regenera cada hora.
+// Las grillas de la barra de perfil se leen de GitHub y de Platenzen: la página se regenera cada hora.
 export const revalidate = 3600;
 
 export default async function Home() {
-  const fichaPlatenzen = await leerFicha();
+  const [github, ficha] = await Promise.all([leerContribuciones(), leerFicha()]);
+  const visibles = estrellas.filter((e) => !e.oculto);
   return (
-    <div className={styles.pagina}>
-      <main className={styles.principal}>
-        <Encabezado />
-
-        <section className={styles.banners} aria-label="Actividad">
-          <GrillaGithub />
-        </section>
-
-        {hayContacto && <CajaContacto />}
-
-        <Cronologia
-          items={cronologia}
-          adjuntos={fichaPlatenzen ? { platenzen: <SemanasPlatenzen ficha={fichaPlatenzen} /> } : {}}
-        />
-      </main>
-
-      <aside className={styles.lateral} aria-label="Actividad">
-        <div className={styles.lateralFijo}>
-          <ContribucionesGithub />
-          {fichaPlatenzen && <GrillaPlatenzen ficha={fichaPlatenzen} />}
-        </div>
-      </aside>
-    </div>
+    <main>
+      <Universo
+        estrellas={visibles}
+        trazos={trazos.filter(([a, b]) => visibles.some((e) => e.id === a) && visibles.some((e) => e.id === b))}
+        perfil={<Perfil github={github} platenzen={ficha ? diasPlatenzen(ficha) : null} />}
+      />
+    </main>
   );
 }

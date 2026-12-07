@@ -1,7 +1,7 @@
 # nsan.dev
 
-Sitio personal: perfil, cronología de proyectos y eventos, y actividad (Platenzen y GitHub).
-El contenido de la cronología está en `src/contenido/cronologia.ts`; lo de abajo es la
+Sitio personal: perfil, constelación de proyectos y actividad (Platenzen y GitHub).
+El contenido de la constelación está en `src/contenido/constelacion.ts`; lo de abajo es la
 referencia de cada proyecto, de donde salen sus textos.
 
 ## Base tecnologica transversal
@@ -37,9 +37,5 @@ Sagitar.io es un juego/simulador 2D de fisica espacial donde la jugabilidad emer
 Astrohooks es una web educativa de astronomia que transforma conceptos abstractos en practica visual e interactiva. Resuelve la dificultad de aprender geometria celeste y calculos asociados solo desde teoria, ofreciendo utilidades de conversion, herramientas de apoyo y representaciones graficas en canvas. En este proyecto se experimento con una mezcla pragmatica de herramientas web para acelerar prototipado educativo y reforzar comprension mediante feedback visual inmediato.
 
 ## Nota de integracion en esta web Next
-Sagitar.io y Astrohooks quedan incorporados al portfolio como productos listos para integracion de ejecucion dentro de esta misma web. La integracion tecnica de runtime sera realizada por otros agentes en una etapa posterior.
+Sagitar.io, Sagitario y Astrohooks se sirven como bundles estáticos desde `public/bundles/` y se abren desde su estrella en la constelación.
 
-## Ideas a futuro
-- **v2 con constelaciones.** Un rediseño del sitio alrededor del cielo estrellado del banner: proyectos o temas
-  como estrellas unidas en constelaciones, en la línea de la imagen para compartir (`src/app/opengraph-image.jpg`).
-  Idea del dueño, sin diseño ni fecha.

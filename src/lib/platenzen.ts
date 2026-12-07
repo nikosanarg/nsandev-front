@@ -1,11 +1,12 @@
-import { fechaLarga, type DiaGrilla } from "@/components/GrillaDias";
+import { fechaLarga, type DiaGrilla } from "./dias";
 
 // La ficha pública de Platenzen (platenzen.com/hero/nsande), leída en el servidor. Es la misma
 // que ve cualquiera en Platenzen; de ella se usan los 90 días: por día, lo hecho en cada
 // deporte, sin horas, nombres de salidas ni mapas. La publica el navegador del dueño cada vez
 // que abre Platenzen.
 //
-// Se regenera con la página (cada hora). Si no se puede leer, la grilla no se muestra.
+// Se regenera con la página (cada hora). Si no se puede leer, la grilla de la barra de perfil
+// no se muestra.
 const FICHA = "https://platenzen.com/api/club/corredores/nsande";
 const ZONA = "America/Argentina/Buenos_Aires";
 const VENTANA_DIAS = 90;
@@ -101,48 +102,5 @@ export function diasPlatenzen(ficha: Ficha, ahora = new Date()): DiaGrilla[] {
       nivel: nivel(dia.distance, max, dia.count),
       leyenda: [fechaLarga(fecha), ...renglones(dia)].join("\n"),
     };
-  });
-}
-
-/**
- * Las semanas de la ventana (de domingo a sábado, como la grilla), de la más vieja a la
- * actual, con los km sumados. La leyenda desglosa por deporte: km donde hay distancia y
- * cantidad de actividades donde no (fútbol, gimnasio).
- */
-export function semanasPlatenzen(ficha: Ficha, ahora = new Date()): DiaGrilla[] {
-  const porFecha = new Map(ficha.dias90.map((d) => [d.date, d]));
-  const semanas: { fecha: string; km: number; actividades: number; deportes: Map<string, Deporte> }[] = [];
-  for (const fecha of fechasVentana(ahora)) {
-    if (semanas.length === 0 || new Date(`${fecha}T00:00:00Z`).getUTCDay() === 0) {
-      semanas.push({ fecha, km: 0, actividades: 0, deportes: new Map() });
-    }
-    const semana = semanas[semanas.length - 1];
-    const dia = porFecha.get(fecha);
-    if (!dia || dia.count <= 0) continue;
-    semana.km += dia.distance;
-    semana.actividades += dia.count;
-    for (const [deporte, d] of Object.entries(dia.deportes ?? {})) {
-      const previo = semana.deportes.get(deporte) ?? { actividades: 0, distanciaKm: 0, segundos: 0 };
-      semana.deportes.set(deporte, {
-        actividades: previo.actividades + d.actividades,
-        distanciaKm: previo.distanciaKm + d.distanciaKm,
-        segundos: previo.segundos + d.segundos,
-      });
-    }
-  }
-  const max = Math.max(0, ...semanas.map((s) => s.km));
-  return semanas.map((s) => {
-    const titulo = `Semana del ${fechaLarga(s.fecha)}`;
-    if (s.actividades === 0) return { fecha: s.fecha, nivel: 0, leyenda: `${titulo}\nSin actividad` };
-    const actividades = (n: number) => `${n} ${n === 1 ? "actividad" : "actividades"}`;
-    const detalle =
-      s.deportes.size > 0
-        ? [...s.deportes].map(([deporte, d]) => {
-            const nombre = NOMBRES[deporte] ?? NOMBRES.otra;
-            return d.distanciaKm > 0 ? `${nombre}: ${km(d.distanciaKm)} km` : `${nombre}: ${actividades(d.actividades)}`;
-          })
-        : [`${actividades(s.actividades)}, ${km(s.km)} km`];
-    const total = s.deportes.size > 1 ? [`Total: ${km(s.km)} km`] : [];
-    return { fecha: s.fecha, nivel: nivel(s.km, max, s.actividades), leyenda: [titulo, ...detalle, ...total].join("\n") };
   });
 }

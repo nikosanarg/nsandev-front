@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Faculty_Glyphic, Nunito } from "next/font/google";
 import "./globals.css";
-import { StarField } from "kaizen-lib/efectos";
-import Providers from "./providers";
 
 const facultyGlyphic = Faculty_Glyphic({
   variable: "--font-faculty-glyphic",
@@ -45,8 +43,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${facultyGlyphic.variable} ${nunito.variable}`}>
       <body>
-        <Providers>{children}</Providers>
-        <StarField modo="fijo" color="#dce6ff" cantidad={120} tamanoMax={1.4} />
+        {children}
       </body>
     </html>
   );

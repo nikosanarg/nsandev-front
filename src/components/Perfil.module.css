@@ -1,0 +1,112 @@
+.yo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 2px rgba(220, 230, 255, 0.25);
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nombre {
+  font: 400 23px/1.1 var(--font-faculty-glyphic), Georgia, serif;
+  color: #fff;
+}
+
+.redes {
+  list-style: none;
+  display: flex;
+  gap: 4px;
+}
+
+.redes a {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--fg-tenue);
+}
+
+.redes a:hover {
+  color: #fff;
+  background: rgba(220, 230, 255, 0.1);
+}
+
+.badges {
+  margin-top: 7px;
+}
+
+.bio {
+  margin-top: 7px;
+  max-width: 420px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--fg-tenue);
+}
+
+.grillas {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  min-width: 0;
+}
+
+.grillas > :first-child {
+  flex: 26 1 0;
+}
+
+.grillas > :last-child:not(:first-child) {
+  flex: 13 1 0;
+}
+
+@media (max-width: 700px) {
+  .avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nombre {
+    font-size: 18px;
+  }
+
+  .fila {
+    gap: 6px;
+  }
+
+  .redes a {
+    width: 24px;
+    height: 24px;
+  }
+
+  .bio {
+    display: none;
+  }
+
+  .badges {
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .badges li {
+    padding: 1px 8px;
+  }
+
+  .grillas {
+    flex-basis: 100%;
+    gap: 14px;
+  }
+}

@@ -1,9 +1,9 @@
 import type { CSSProperties } from "react";
-import { coloresBadge } from "@/contenido/cronologia";
+import { coloresBadge } from "@/contenido/constelacion";
 import styles from "./Badge.module.css";
 
 // El tono de cada badge sale de `coloresBadge`: los que comparten nombre comparten color, en la
-// cronología y en el perfil. Uno sin tono va en gris.
+// constelación y en el perfil. Uno sin tono va en gris.
 export function tono(badge: string): CSSProperties {
   const h = coloresBadge[badge];
   return (h === undefined ? { "--s": "0%" } : { "--h": h }) as unknown as CSSProperties;

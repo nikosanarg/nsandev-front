@@ -6,8 +6,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # AGENTS.md — nsandev-front
 
-Sitio personal en nsan.dev (Next.js + React + TypeScript). Estética cercana a X: un
-encabezado de perfil, una cronología de proyectos y eventos, y dos grillas de actividad. No es
+Sitio personal en nsan.dev (Next.js + React + TypeScript). Una constelación de
+proyectos sobre un cielo con paralaje, con una barra de perfil y dos grillas de actividad. No es
 un portfolio para recruiters. Principio rector: menos es más.
 
 ## Harness de ingeniería
@@ -30,8 +30,8 @@ terminado.
 
 1. **No inventes datos.** Los textos hablan de sistemas y hechos reales: ni capacidades,
    ni métricas, ni fechas. Si un dato no está en el `README.md` o en
-   `src/contenido/cronologia.ts`, preguntá antes de escribirlo.
-2. El contenido de la cronología vive en `src/contenido/cronologia.ts`. El sitio es sólo en
+   `src/contenido/constelacion.ts`, preguntá antes de escribirlo.
+2. El contenido de la constelación vive en `src/contenido/constelacion.ts`. El sitio es sólo en
    español, sin selector de idiomas.
 3. `npm run dev:full` levanta este repo junto a `sagitar.io` con `concurrently`. Es
    deliberado: hay integración entre ambos.
