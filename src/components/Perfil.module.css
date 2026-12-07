@@ -1,4 +1,9 @@
+/* La bio pide el ancho de sus frases en una línea cada una; las grillas se quedan con lo que
+   sobra y, si no les alcanza, bajan a su propia fila. Sólo si la barra es más angosta que
+   las frases, éstas se parten. */
 .yo {
+  flex: 0 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -51,14 +56,13 @@
 
 .bio {
   margin-top: 7px;
-  max-width: 420px;
   font-size: 13px;
   line-height: 1.45;
   color: var(--fg-tenue);
 }
 
 .grillas {
-  flex: 1 1 320px;
+  flex: 1 1 300px;
   display: flex;
   align-items: flex-end;
   gap: 22px;

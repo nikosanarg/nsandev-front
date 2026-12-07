@@ -6,7 +6,7 @@ import Grilla from "./Grilla";
 import { IconoGithub, IconoInstagram, IconoX } from "./Iconos";
 import styles from "./Perfil.module.css";
 
-// El contenido de la barra de arriba: avatar, nombre, redes, badges, la bio en tres líneas y,
+// El contenido de la barra de arriba: avatar, nombre, redes, badges, la bio (una línea por frase) y,
 // a la derecha (o debajo, en el celular), las grillas de GitHub y Platenzen a todo el ancho
 // que les quede. La barra en sí (posición, fondo) la pone `Universo`.
 
@@ -38,13 +38,13 @@ export default function Perfil({ github, platenzen }: Props) {
             </ul>
           </div>
           <Badges items={badgesPerfil} className={styles.badges} />
-          <p className={styles.bio}>
-            Ingeniero en Sistemas (UTN FRLP)
-            <br />
-            Técnico en computación (CET 1 RN)
-            <br />
-            La ciencia es mi eje y todo nuevo desafío es susceptible de transformarlo en un juego.
-          </p>
+          {/* Una línea por frase; si no entra en el ancho disponible, se parte. */}
+          <div className={styles.bio}>
+            <p>Ingeniero en Sistemas (UTN FRLP)</p>
+            <p>Técnico en computación (CET 1 RN)</p>
+            <p>Me gusta programar, pero más me gusta construir soluciones a medida y compartirlas con el mundo.</p>
+            <p>La ciencia es mi eje y todo nuevo desafío es susceptible de transformarlo en un juego.</p>
+          </div>
         </div>
       </div>
       {hayGrillas && (

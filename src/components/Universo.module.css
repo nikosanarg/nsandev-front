@@ -42,10 +42,6 @@
   right: 438px;
 }
 
-.perfilConCard :global(p) {
-  max-width: 340px;
-}
-
 /* La constelación */
 
 .frente {
