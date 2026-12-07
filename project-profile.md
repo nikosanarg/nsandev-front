@@ -62,9 +62,8 @@ checkout hermano.
 
 ## Interfaz
 
-- Componentes propios con CSS Modules. `kaizen-lib` sigue en `package.json` pero desde la
-  v2 el sitio no la usa; antes de crear un componente o token nuevo, revisar si
-  `kaizen-lib/ui` o `kaizen-lib/tokens` ya lo resuelve.
+- Componentes propios con CSS Modules, sin librería de UI. Desde la v2 el sitio no usa
+  `kaizen-lib`.
 
 ## Tests
 

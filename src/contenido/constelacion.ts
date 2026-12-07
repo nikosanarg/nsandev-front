@@ -104,7 +104,10 @@ export const estrellas: Estrella[] = [
     badges: ["Deporte", "Herramienta", "En producción"],
     brillo: 1,
     enlaces: [{ href: "https://platenzen.com", etiqueta: "platenzen.com" }],
-    imagenes: [{ src: "/assets/projects/platenzen.webp", alt: "Platenzen" }],
+    imagenes: [
+      { src: "/assets/og/platenzen.webp", alt: "Platenzen: estadísticas de running" },
+      { src: "/assets/projects/platenzen.webp", alt: "Platenzen" },
+    ],
     pos: { x: 0.95, y: 0.54, px: 0.84, py: 0.14 },
   },
   {
