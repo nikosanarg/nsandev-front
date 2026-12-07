@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { badgesPerfil } from "@/contenido/constelacion";
-import type { DiaGrilla } from "@/lib/dias";
+import type { CeldaSemana } from "@/lib/dias";
 import { Badges } from "./Badge";
 import Grilla from "./Grilla";
 import { IconoGithub, IconoInstagram, IconoX } from "./Iconos";
@@ -17,7 +17,7 @@ const REDES = [
   { href: "https://github.com/nikosanarg", nombre: "GitHub", Icono: IconoGithub },
 ];
 
-type Props = { github: DiaGrilla[]; platenzen: DiaGrilla[] | null };
+type Props = { github: CeldaSemana[]; platenzen: CeldaSemana[] | null };
 
 export default function Perfil({ github, platenzen }: Props) {
   const hayGrillas = github.length > 0 || (platenzen?.length ?? 0) > 0;
@@ -54,22 +54,20 @@ export default function Perfil({ github, platenzen }: Props) {
         <div data-plegable className={styles.grillas}>
           {github.length > 0 && (
             <Grilla
-              dias={github}
-              semanas={26}
+              celdas={github}
               tono="azul"
               titulo="Colaboraciones en GitHub"
               href="https://github.com/nikosanarg"
-              etiqueta="Contribuciones en GitHub de los últimos 6 meses"
+              etiqueta="Contribuciones en GitHub por semana, de los últimos 6 meses"
             />
           )}
           {platenzen && platenzen.length > 0 && (
             <Grilla
-              dias={platenzen}
-              semanas={13}
+              celdas={platenzen}
               tono="naranja"
               titulo="Platenzen · 90 días"
               href="https://platenzen.com"
-              etiqueta="Actividad en Platenzen de los últimos 90 días"
+              etiqueta="Actividad en Platenzen por semana, de los últimos 90 días"
             />
           )}
         </div>

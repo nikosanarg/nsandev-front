@@ -19,9 +19,9 @@ Aplicación Next.js estándar en `src/`. Sin backend propio. La página es está
 regenera cada hora (`revalidate` en `src/app/page.tsx`); al regenerarse lee, del lado del
 servidor:
 - La ficha pública de Platenzen (`src/lib/platenzen.ts`): por día de los últimos 90, lo hecho
-  en cada deporte. Va día por día en la barra de perfil; se reintenta una vez y, si igual
+  en cada deporte. Va en la barra de perfil sumado por semana (13, de lunes a domingo); se reintenta una vez y, si igual
   falla, no aparece hasta la próxima regeneración.
-- Las contribuciones de GitHub por día (`src/lib/github.ts`), de una API pública que no trae
+- Las contribuciones de GitHub, sumadas por semana (26; `src/lib/github.ts`), de una API pública que no trae
   repositorios. Si falla, la grilla no aparece.
 
 El contenido (estrellas, trazos, posiciones horizontal y vertical) vive en

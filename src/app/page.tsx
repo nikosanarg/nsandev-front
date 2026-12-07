@@ -2,7 +2,7 @@ import Perfil from "@/components/Perfil";
 import Universo from "@/components/Universo";
 import { estrellas, trazos } from "@/contenido/constelacion";
 import { leerContribuciones } from "@/lib/github";
-import { diasPlatenzen, leerFicha } from "@/lib/platenzen";
+import { semanasPlatenzen, leerFicha } from "@/lib/platenzen";
 
 // Las grillas de la barra de perfil se leen de GitHub y de Platenzen: la página se regenera cada hora.
 export const revalidate = 3600;
@@ -15,7 +15,7 @@ export default async function Home() {
       <Universo
         estrellas={visibles}
         trazos={trazos.filter(([a, b]) => visibles.some((e) => e.id === a) && visibles.some((e) => e.id === b))}
-        perfil={<Perfil github={github} platenzen={ficha ? diasPlatenzen(ficha) : null} />}
+        perfil={<Perfil github={github} platenzen={ficha ? semanasPlatenzen(ficha) : null} />}
       />
     </main>
   );
