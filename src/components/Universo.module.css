@@ -31,7 +31,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px 28px;
-  padding: 14px 20px;
+  padding: 14px 48px 14px 20px;
   background: rgba(8, 11, 24, 0.6);
   border: 1px solid var(--borde);
   border-radius: 18px;
@@ -41,6 +41,44 @@
 
 .perfilConCard {
   right: 438px;
+}
+
+/* Plegada: quedan el avatar, el nombre y las redes (ver `data-plegable` en Perfil). */
+.perfilPlegado [data-plegable] {
+  display: none;
+}
+
+.perfilPlegado [data-avatar] {
+  width: 40px;
+  height: 40px;
+}
+
+.plegar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--fg-tenue);
+  cursor: pointer;
+}
+
+.plegar:hover {
+  color: #fff;
+  background: rgba(220, 230, 255, 0.1);
+}
+
+.plegar svg {
+  transition: transform 0.2s ease;
+}
+
+.perfilPlegado .plegar svg {
+  transform: rotate(180deg);
 }
 
 /* La constelación */
@@ -406,6 +444,13 @@
     right: 8px;
   }
 
+  /* En el celular las grillas van abajo, lejos del botón: el margen se reserva sólo en la fila
+     del nombre (ver `.fila` en Perfil). */
+  .plegar {
+    top: 8px;
+    right: 8px;
+  }
+
   .card {
     top: auto;
     left: 12px;
@@ -449,6 +494,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .plegar svg,
   .card,
   .disco,
   .perfil {

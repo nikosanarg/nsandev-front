@@ -67,6 +67,7 @@ export default function Universo({ estrellas, trazos, perfil }: Props) {
     : null;
 
   // `undefined` = nadie tocó nada todavía: en pantallas anchas arranca con SoGa abierta.
+  const [plegado, setPlegado] = useState(false);
   const [eleccion, setEleccion] = useState<{ id: string; abierta: boolean } | undefined>(undefined);
   const estado = eleccion ?? (m && m.ancho >= ANCHO_ESCRITORIO ? { id: estrellas[0].id, abierta: true } : null);
   const abierta = estado?.abierta ? estado.id : null;
@@ -142,8 +143,23 @@ export default function Universo({ estrellas, trazos, perfil }: Props) {
     <div className={styles.universo}>
       <canvas ref={lienzo} className={styles.cielo} aria-hidden />
 
-      <header id="perfil" className={`${styles.perfil} ${abierta ? styles.perfilConCard : ""}`}>
+      <header
+        id="perfil"
+        className={`${styles.perfil} ${abierta ? styles.perfilConCard : ""} ${plegado ? styles.perfilPlegado : ""}`}
+      >
         {perfil}
+        <button
+          type="button"
+          className={styles.plegar}
+          aria-expanded={!plegado}
+          aria-label={plegado ? "Mostrar el perfil completo" : "Plegar el perfil"}
+          title={plegado ? "Mostrar el perfil completo" : "Plegar el perfil"}
+          onClick={() => setPlegado((v) => !v)}
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden>
+            <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </header>
 
       <div ref={frente} className={styles.frente}>

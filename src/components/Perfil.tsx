@@ -8,7 +8,8 @@ import styles from "./Perfil.module.css";
 
 // El contenido de la barra de arriba: avatar, nombre, redes, badges, la bio (una línea por frase) y,
 // a la derecha (o debajo, en el celular), las grillas de GitHub y Platenzen a todo el ancho
-// que les quede. La barra en sí (posición, fondo) la pone `Universo`.
+// que les quede. La barra en sí (posición, fondo, plegarla) la pone `Universo`: plegada, se
+// esconde todo lo marcado con `data-plegable` y quedan el avatar, el nombre y las redes.
 
 const REDES = [
   { href: "https://x.com/nsande_", nombre: "X", Icono: IconoX },
@@ -23,7 +24,7 @@ export default function Perfil({ github, platenzen }: Props) {
   return (
     <>
       <div className={styles.yo}>
-        <Image className={styles.avatar} src="/avatar.png" alt="Avatar de Nicolás Sandobal Mora" width={128} height={128} priority />
+        <Image data-avatar className={styles.avatar} src="/avatar.png" alt="Avatar de Nicolás Sandobal Mora" width={128} height={128} priority />
         <div>
           <div className={styles.fila}>
             <h1 className={styles.nombre}>Nicolás Sandobal Mora</h1>
@@ -37,9 +38,11 @@ export default function Perfil({ github, platenzen }: Props) {
               ))}
             </ul>
           </div>
-          <Badges items={badgesPerfil} className={styles.badges} />
+          <div data-plegable>
+            <Badges items={badgesPerfil} className={styles.badges} />
+          </div>
           {/* Una línea por frase; si no entra en el ancho disponible, se parte. */}
-          <div className={styles.bio}>
+          <div data-plegable className={styles.bio}>
             <p>Ingeniero en Sistemas (UTN FRLP)</p>
             <p>Técnico en computación (CET 1 RN)</p>
             <p>Me gusta programar, pero más me gusta construir soluciones a medida y compartirlas con el mundo.</p>
@@ -48,7 +51,7 @@ export default function Perfil({ github, platenzen }: Props) {
         </div>
       </div>
       {hayGrillas && (
-        <div className={styles.grillas}>
+        <div data-plegable className={styles.grillas}>
           {github.length > 0 && (
             <Grilla
               dias={github}

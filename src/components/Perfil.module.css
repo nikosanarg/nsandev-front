@@ -105,6 +105,7 @@
 
   .fila {
     gap: 6px;
+    padding-right: 26px;
   }
 
   .redes a {

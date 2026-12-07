@@ -30,6 +30,9 @@ TutiPoker Academy convierte el aprendizaje de poker en un recorrido progresivo, 
 ### PlatenZen (platenzen.com)
 PlatenZen es un dashboard de running que transforma historiales de actividad en una lectura clara de progreso, objetivos y consistencia. Resuelve la falta de continuidad en el entrenamiento cuando los datos existen pero no se traducen en decisiones concretas, ofreciendo visualizaciones accionables y componentes de gamificacion para sostener adherencia. En este proyecto se experimento con modelado de metricas personales, representacion visual orientada a habito y experiencia centrada en progreso acumulativo.
 
+### Repex (repex.futbol)
+Repex recibe la repe de un partido de fútbol 5 y la devuelve con efectos de película: estela, cámara lenta y luces. Un worker en Python detecta y sigue la pelota en el video y le aplica los efectos; la API (Node, Express, PostgreSQL) maneja las cuentas propias y la cola de videos. Hoy procesa goles.
+
 ### Sagitar.io
 Sagitar.io es un juego/simulador 2D de fisica espacial donde la jugabilidad emerge de gravedad, trayectorias, colisiones y eventos del entorno. Resuelve la clasica separacion entre simulacion y diversion, ofreciendo una experiencia que combina intuicion fisica en tiempo real con dinamica arcade. La experimentacion tecnologica estuvo en el loop de simulacion sobre canvas, el manejo de estados de juego bajo alta variacion y la integracion de audio/controles para sostener inmersion.
 

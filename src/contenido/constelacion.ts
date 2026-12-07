@@ -6,7 +6,7 @@
 // El dibujo no es una línea de tiempo: es la historia ramificada que eligió el dueño. Nace en
 // Dale Aceptar (abajo a la izquierda), se abre hacia SantanDev, Astrohooks y Sagitario, los dos
 // últimos confluyen en Grupo Kaizen, de ahí sale el rombo con Valle Verde, Taboo y TutiPoker, y
-// de TutiPoker las ramas de SoGa y Platenzen.
+// de TutiPoker las ramas de SoGa y Platenzen. De Platenzen baja Repex.
 //
 // Un ítem con `oculto: true` no aparece hasta que se saque esa línea.
 
@@ -111,6 +111,18 @@ export const estrellas: Estrella[] = [
     pos: { x: 0.95, y: 0.54, px: 0.84, py: 0.14 },
   },
   {
+    id: "repex",
+    nombre: "Repex",
+    logo: "/assets/logos/repex.png",
+    texto: "Subís la repe de tu partido de fútbol 5 y te la devolvemos con efectos de película: estela, cámara lenta y luces.",
+    fecha: "2026",
+    badges: ["Deporte", "IA", "En producción"],
+    brillo: 1,
+    enlaces: [{ href: "https://repex.futbol", etiqueta: "repex.futbol" }],
+    imagenes: [{ src: "/assets/og/repex.webp", alt: "Repex: tu gol, como en el cine" }],
+    pos: { x: 0.95, y: 0.92, px: 0.88, py: 0.35 },
+  },
+  {
     id: "tutipoker",
     nombre: "TutiPoker + Tuxon",
     logo: "/assets/logos/tutipoker.png",
@@ -124,7 +136,7 @@ export const estrellas: Estrella[] = [
       { src: "/assets/projects/tuxon-mesa-river.webp", alt: "Mesa de Tuxon en el river: el jugador decide entre fold, check o apostar" },
       { src: "/assets/projects/tuxon-mesa-flop.webp", alt: "Mesa de Tuxon en el flop, con la racha de decisiones correctas" },
     ],
-    pos: { x: 0.68, y: 0.42, px: 0.56, py: 0.32 },
+    pos: { x: 0.68, y: 0.42, px: 0.48, py: 0.3 },
   },
   {
     id: "valleverde",
@@ -151,7 +163,7 @@ export const estrellas: Estrella[] = [
       { href: "https://discord.gg/Gfrq4jvFSX", etiqueta: "Discord" },
     ],
     imagenes: [{ src: "/assets/og/mundokaizen.webp", alt: "MundoKaizen, la imagen con la que se comparte mundokaizen.org" }],
-    pos: { x: 0.34, y: 0.76, px: 0.64, py: 0.66 },
+    pos: { x: 0.34, y: 0.76, px: 0.64, py: 0.69 },
   },
   {
     id: "taboo",
@@ -162,7 +174,7 @@ export const estrellas: Estrella[] = [
     badges: ["Comunidad", "Finalizado"],
     brillo: 2,
     enlaces: [],
-    pos: { x: 0.58, y: 0.86, px: 0.88, py: 0.53 },
+    pos: { x: 0.58, y: 0.86, px: 0.9, py: 0.55 },
   },
   {
     id: "astrohooks",
@@ -230,4 +242,5 @@ export const trazos: [string, string][] = [
   ["taboo", "tutipoker"],
   ["tutipoker", "soga"],
   ["tutipoker", "platenzen"],
+  ["platenzen", "repex"],
 ];
