@@ -21,6 +21,36 @@ type Props = { estrellas: Estrella[]; trazos: [string, string][]; perfil: ReactN
 
 type Medidas = { ancho: number; alto: number; arriba: number };
 
+// Si la barra de perfil quedó plegada, se recuerda en este navegador. Se lee como store externo
+// (sin setState en un efecto); sin acceso al almacenamiento, vale sólo mientras dure la página.
+const CLAVE_PLEGADO = "nsan:perfil-plegado";
+const EVENTO_PLEGADO = "nsan:perfil-plegado";
+let plegadoEnMemoria = false;
+function leerPlegado() {
+  try {
+    return localStorage.getItem(CLAVE_PLEGADO) === "1";
+  } catch {
+    return plegadoEnMemoria;
+  }
+}
+function guardarPlegado(valor: boolean) {
+  plegadoEnMemoria = valor;
+  try {
+    localStorage.setItem(CLAVE_PLEGADO, valor ? "1" : "0");
+  } catch {
+    // Sin almacenamiento: no se recuerda entre visitas, pero la barra igual se pliega.
+  }
+  window.dispatchEvent(new Event(EVENTO_PLEGADO));
+}
+function suscribirPlegado(avisar: () => void) {
+  window.addEventListener(EVENTO_PLEGADO, avisar);
+  window.addEventListener("storage", avisar);
+  return () => {
+    window.removeEventListener(EVENTO_PLEGADO, avisar);
+    window.removeEventListener("storage", avisar);
+  };
+}
+
 /** Ancho mínimo para abrir la card al costado y empezar con SoGa abierta. */
 const ANCHO_ESCRITORIO = 700;
 /** Lo que ocupa la card abierta a la derecha, más aire. */
@@ -67,7 +97,7 @@ export default function Universo({ estrellas, trazos, perfil }: Props) {
     : null;
 
   // `undefined` = nadie tocó nada todavía: en pantallas anchas arranca con SoGa abierta.
-  const [plegado, setPlegado] = useState(false);
+  const plegado = useSyncExternalStore(suscribirPlegado, leerPlegado, () => false);
   const [eleccion, setEleccion] = useState<{ id: string; abierta: boolean } | undefined>(undefined);
   const estado = eleccion ?? (m && m.ancho >= ANCHO_ESCRITORIO ? { id: estrellas[0].id, abierta: true } : null);
   const abierta = estado?.abierta ? estado.id : null;
@@ -154,7 +184,7 @@ export default function Universo({ estrellas, trazos, perfil }: Props) {
           aria-expanded={!plegado}
           aria-label={plegado ? "Mostrar el perfil completo" : "Plegar el perfil"}
           title={plegado ? "Mostrar el perfil completo" : "Plegar el perfil"}
-          onClick={() => setPlegado((v) => !v)}
+          onClick={() => guardarPlegado(!plegado)}
         >
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden>
             <path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

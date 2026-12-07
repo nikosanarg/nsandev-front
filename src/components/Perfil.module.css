@@ -64,7 +64,7 @@
 /* Tope general de celda: sin él, si falta una de las dos grillas, la otra se queda con todo el
    ancho y sus celdas se agigantan. */
 .grillas {
-  --celda-max: 22px;
+  --celda-max: 20px;
   flex: 1 1 300px;
   display: flex;
   align-items: flex-end;
@@ -84,7 +84,7 @@
    la celda tiene tope, para que la barra no crezca a costa de la constelación. */
 @container perfil (max-width: 960px) {
   .grillas {
-    --celda-max: 14px;
+    --celda-max: 12px;
   }
 
   .grillas > :first-child,
