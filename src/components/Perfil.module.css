@@ -77,6 +77,19 @@
   flex: 13 1 0;
 }
 
+/* Por debajo de este ancho las grillas ya no entran al lado de la bio y bajan a su fila: ahí
+   la celda tiene tope, para que la barra no crezca a costa de la constelación. */
+@container perfil (max-width: 960px) {
+  .grillas {
+    --celda-max: 16px;
+  }
+
+  .grillas > :first-child,
+  .grillas > :last-child:not(:first-child) {
+    flex: 0 1 auto;
+  }
+}
+
 @media (max-width: 700px) {
   .avatar {
     width: 44px;

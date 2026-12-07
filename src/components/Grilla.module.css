@@ -16,7 +16,8 @@
 .celdas {
   display: grid;
   grid-auto-flow: column;
-  grid-template-columns: repeat(var(--semanas), 1fr);
+  /* `--celda-max` lo pone quien la usa para ponerle tope a la celda; sin él, llena el ancho. */
+  grid-template-columns: repeat(var(--semanas), minmax(0, var(--celda-max, 1fr)));
   grid-template-rows: repeat(7, auto);
   gap: 2px;
 }

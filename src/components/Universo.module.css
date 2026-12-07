@@ -20,6 +20,7 @@
 /* La barra de perfil */
 
 .perfil {
+  container: perfil / inline-size;
   position: fixed;
   z-index: 3;
   top: calc(14px + env(safe-area-inset-top, 0px));
