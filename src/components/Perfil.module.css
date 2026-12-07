@@ -61,7 +61,10 @@
   color: var(--fg-tenue);
 }
 
+/* Tope general de celda: sin él, si falta una de las dos grillas, la otra se queda con todo el
+   ancho y sus celdas se agigantan. */
 .grillas {
+  --celda-max: 24px;
   flex: 1 1 300px;
   display: flex;
   align-items: flex-end;

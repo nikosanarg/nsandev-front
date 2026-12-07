@@ -27,9 +27,11 @@ const NOMBRES: Record<string, string> = {
   otra: "Otra actividad",
 };
 
-export async function leerFicha(): Promise<Ficha | null> {
+// La API a veces tarda en despertar: un fallo deja la página sin la grilla hasta la próxima
+// regeneración (una hora), así que se reintenta una vez antes de darla por perdida.
+async function intentar(): Promise<Ficha | null> {
   try {
-    const res = await fetch(FICHA, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(4000) });
+    const res = await fetch(FICHA, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(8000) });
     if (!res.ok) return null;
     const ficha = (await res.json())?.data?.ficha as Ficha | undefined;
     if (!ficha || !Array.isArray(ficha.dias90)) return null;
@@ -37,6 +39,10 @@ export async function leerFicha(): Promise<Ficha | null> {
   } catch {
     return null;
   }
+}
+
+export async function leerFicha(): Promise<Ficha | null> {
+  return (await intentar()) ?? (await intentar());
 }
 
 const km = (n: number) => n.toLocaleString("es-AR", { maximumFractionDigits: 1 });
