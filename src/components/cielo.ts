@@ -15,15 +15,21 @@ const TIBIO = [255, 212, 168];
 const FRIO = [183, 200, 255];
 const FONDO = "#06070c";
 
-/** Nebulosas: posición (0 a 1), tamaño relativo, color denso y color del borde. */
-const NEBULOSAS: [number, number, number, string, string][] = [
+/**
+ * Nebulosas: posición (0 a 1), tamaño relativo, color denso y color del borde. Una sin colores
+ * no se pinta, pero sigue en la lista para no correr el generador: el resto del cielo queda igual.
+ */
+const NEBULOSAS: [number, number, number, string | null, string | null][] = [
   [0.78, 0.22, 0.28, "201,116,58", "47,143,148"],
   [0.16, 0.7, 0.34, "63,99,201", "141,90,166"],
-  // Abajo a la derecha: violeta y magenta. Era rosa con borde turquesa y, sobre la punta de la
-  // galaxia, se veía como una nube blanca sin forma.
-  [0.9, 0.82, 0.22, "140,70,210", "190,60,150"],
+  // Abajo a la derecha, sacada: sobre la punta de la galaxia quedaba como una mancha que se
+  // robaba la atención (primero blanquecina, después violeta).
+  [0.9, 0.82, 0.22, null, null],
   [0.42, 0.12, 0.18, "45,140,138", "107,79,156"],
 ];
+
+/** Un resplandor parejo en los cuatro bordes de la pantalla, en lugar de manchas sueltas. */
+const BORDE = "92,70,170";
 
 const mezcla = (a: number[], b: number[], t: number) => a.map((v, k) => Math.round(v + (b[k] - v) * t)).join(",");
 
@@ -59,12 +65,31 @@ export function pintarFondo(ancho: number, alto: number, densidad: number): HTML
   for (const [nx, ny, nr, denso, borde] of NEBULOSAS) {
     const R = nr * Math.max(w, h);
     for (let k = 0; k < 14; k++) {
-      mancha(nx * w + gauss() * R * 0.5, ny * h + gauss() * R * 0.5, R * (0.25 + rnd() * 0.5), [
+      const x = nx * w + gauss() * R * 0.5;
+      const y = ny * h + gauss() * R * 0.5;
+      const r = R * (0.25 + rnd() * 0.5);
+      if (!denso || !borde) continue;
+      mancha(x, y, r, [
         [0, `rgba(${denso},.05)`],
         [0.5, `rgba(${borde},.025)`],
         [1, `rgba(${borde},0)`],
       ]);
     }
+  }
+
+  // El resplandor de los bordes: un degradé desde cada lado hacia adentro.
+  const franja = Math.min(w, h) * 0.18;
+  for (const [x0, y0, x1, y1] of [
+    [0, 0, franja, 0],
+    [w, 0, w - franja, 0],
+    [0, 0, 0, franja],
+    [0, h, 0, h - franja],
+  ]) {
+    const gr = g.createLinearGradient(x0, y0, x1, y1);
+    gr.addColorStop(0, `rgba(${BORDE},.07)`);
+    gr.addColorStop(1, `rgba(${BORDE},0)`);
+    g.fillStyle = gr;
+    g.fillRect(0, 0, w, h);
   }
 
   // La franja de la galaxia, de abajo a la izquierda a arriba a la derecha.
