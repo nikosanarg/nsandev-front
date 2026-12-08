@@ -19,7 +19,9 @@ const FONDO = "#06070c";
 const NEBULOSAS: [number, number, number, string, string][] = [
   [0.78, 0.22, 0.28, "201,116,58", "47,143,148"],
   [0.16, 0.7, 0.34, "63,99,201", "141,90,166"],
-  [0.9, 0.82, 0.22, "181,106,140", "78,155,176"],
+  // Abajo a la derecha: violeta y magenta. Era rosa con borde turquesa y, sobre la punta de la
+  // galaxia, se veía como una nube blanca sin forma.
+  [0.9, 0.82, 0.22, "140,70,210", "190,60,150"],
   [0.42, 0.12, 0.18, "45,140,138", "107,79,156"],
 ];
 
