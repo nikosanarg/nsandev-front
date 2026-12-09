@@ -150,6 +150,9 @@ export const estrellas: Estrella[] = [
       { src: "/assets/projects/tuxon-mesa-river.webp", alt: "Mesa de Tuxon en el river: el jugador decide entre fold, check o apostar" },
       { src: "/assets/projects/tuxon-mesa-flop.webp", alt: "Mesa de Tuxon en el flop, con la racha de decisiones correctas" },
     ],
+    stack: ["Next.js, React, TypeScript", "styled-components, Redux Toolkit, i18next", "d3-geo y world-atlas (mapas), TanStack Table", "Tuxon: manos simuladas y guardadas en su API"],
+    retos: "Tuxon no inventa jugadas: cada mano sale de una simulación guardada, y la interfaz sólo muestra las opciones legales de cada decisión. Si te equivocás, reintentás antes de avanzar, con el EV de la mejor línea. Del lado de la academia, el pago es manual y sin Stripe: se descartó a propósito.",
+    motivacion: "El sitio reemplaza el ingreso al club por PDF y WhatsApp: Instagram, web, ClubGG. Tuxon nace de querer entrenar decisiones con feedback medible, no sólo jugar manos.",
     pos: { x: 0.68, y: 0.42, px: 0.48, py: 0.3 },
   },
   {
@@ -162,6 +165,9 @@ export const estrellas: Estrella[] = [
     brillo: 1,
     enlaces: [{ href: "https://valleverde.ar", etiqueta: "valleverde.ar" }],
     imagenes: [{ src: "/assets/og/valleverde.webp", alt: "Valle Verde, la imagen con la que se comparte valleverde.ar" }],
+    stack: ["Next.js, React, TypeScript", "MUI y styled-components, Formik + Yup, Recharts", "Supabase, PWA en /admin", "API propia (valle-verde-api)"],
+    retos: "El panel se instala en el celular y sin conexión permite consultar el árbol de Ubicación ya visitado, pero es de sólo lectura: no encola nada para enviar después. Una persona tiene una sola cuenta; ser paciente o parte del equipo son extensiones de esa cuenta. Los roles y categorías siguen lo que exige el estatuto.",
+    motivacion: "Valle Verde nació en Río Negro para ofrecer una solución legal y segura para el cannabis medicinal. La plataforma junta en un lugar a asociados, proveedores y equipo.",
     pos: { x: 0.45, y: 0.33, px: 0.2, py: 0.47 },
   },
   {
@@ -205,6 +211,8 @@ export const estrellas: Estrella[] = [
     enlaces: [],
     bundles: [{ nombre: "Astrohooks", href: "/bundles/astrohooks/index.html", imagen: "/assets/projects/astrohooks.webp" }],
     stack: ["HTML, CSS y JavaScript", "Vue 2", "Canvas"],
+    retos: "Un error en una conversión o en la geometría celeste le enseña algo falso a quien estudia, así que los cálculos se verifican con casos de valor conocido. Sin bundler ni instalación: se abre index.html y funciona, y por eso el orden de los scripts importa.",
+    motivacion: "Aprender geometría celeste sólo desde la teoría cuesta. Acá se pasa de grados a horas, de funciones trigonométricas a la esfera celeste dibujada, siguiendo las prácticas de un curso.",
     pos: { x: 0.2, y: 0.6, px: 0.32, py: 0.8 },
   },
   {
@@ -221,6 +229,8 @@ export const estrellas: Estrella[] = [
       { nombre: "Sagitar.io", href: "/bundles/sagitar-io/index.html", imagen: "/assets/projects/sagitar-io.webp" },
     ],
     stack: ["JavaScript, jQuery", "Howler (audio), keypress (teclado)"],
+    retos: "La gravedad de las estrellas y del agujero negro central afecta a la nave y a las balas. La grilla dinámica muestra cómo la masa deforma el espacio y el contador de tiempo corre más lento cerca de un cuerpo masivo. Si una estrella come suficientes balas explota como supernova.",
+    motivacion: "Ubicar el juego en el centro de la Vía Láctea, con Sagitario A* en el medio, para que la física real sea la jugabilidad y no un adorno.",
     pos: { x: 0.19, y: 0.94, px: 0.56, py: 0.92 },
   },
   {
@@ -245,6 +255,7 @@ export const estrellas: Estrella[] = [
     brillo: 3,
     enlaces: [{ href: "https://www.youtube.com/watch?v=rAozYkxoGSo", etiqueta: "youtube.com" }],
     imagenes: [{ src: "https://img.youtube.com/vi/rAozYkxoGSo/hqdefault.jpg", alt: "Gameplay de JodaloK, Dale Aceptar 2013" }],
+    stack: ["Alice"],
     pos: { x: 0.03, y: 0.95, px: 0.06, py: 0.9 },
   },
 ];
