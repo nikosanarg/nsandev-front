@@ -42,6 +42,14 @@ export type Estrella = {
    * proyecto, copiada en `public/assets/og`; las demás son capturas.
    */
   imagenes?: Imagen[];
+  /**
+   * Las tres secciones de la card, todas opcionales: lo que no está verificado en el código del
+   * proyecto (o dicho por el dueño) no se escribe. `stack`: tecnologías, cortas. `retos`: qué
+   * problema real hubo y qué se decidió. `motivacion`: por qué se hizo.
+   */
+  stack?: string[];
+  retos?: string;
+  motivacion?: string;
   /** Proyectos viejos servidos desde `public/bundles`: una captura y el enlace para abrirlos. */
   bundles?: Bundle[];
   pos: Posicion;
@@ -93,6 +101,8 @@ export const estrellas: Estrella[] = [
       { src: "/assets/projects/soga-museo-paseo.webp", alt: "El Museo de La Plata entero desde el Paseo del Bosque" },
       { src: "/assets/projects/soga-home-mate.webp", alt: "El inicio de SoGa: el personaje tomando mate en la vereda" },
     ],
+    stack: ["Next.js 16, React 19, TypeScript", "three + react-three-fiber (3D), drei, rapier (colisiones)", "Colyseus (tiempo real), zustand", "styled-components"],
+    retos: "El juego manda a la API un resumen anónimo de dispositivo, GPU y FPS, para ver el rendimiento con un mapa de calor. Sin next/font/google: rompió builds de Vercel, así que las fuentes se sirven locales.",
     pos: { x: 0.82, y: 0.06, px: 0.22, py: 0.03 },
   },
   {
@@ -108,6 +118,8 @@ export const estrellas: Estrella[] = [
       { src: "/assets/og/platenzen.webp", alt: "Platenzen: estadísticas de running" },
       { src: "/assets/projects/platenzen.webp", alt: "Platenzen" },
     ],
+    stack: ["Next.js 16, React 19, TypeScript", "styled-components, Recharts, three", "API: Node + Express (arquitectura hexagonal), Neon", "Strava OAuth"],
+    retos: "El historial de cada corredor nunca llega a la API: vive en su dispositivo y el front publica sólo lo que ya calculó. El refresh token de Strava vive sólo en una cookie httpOnly. El service worker no toca /api y las navegaciones van a la red primero, para no mostrar números viejos.",
     pos: { x: 0.95, y: 0.54, px: 0.84, py: 0.14 },
   },
   {
@@ -120,6 +132,8 @@ export const estrellas: Estrella[] = [
     brillo: 1,
     enlaces: [{ href: "https://repex.futbol", etiqueta: "repex.futbol" }],
     imagenes: [{ src: "/assets/og/repex.webp", alt: "Repex: tu gol, como en el cine" }],
+    stack: ["Next.js 16, React 19, TypeScript, styled-components", "API: Node + Express (hexagonal), PostgreSQL en Neon, argon2", "Worker en Python: RF-DETR, OpenCV, ffmpeg", "Railway, Vercel"],
+    retos: "Se probó un efecto en blanco y negro y se sacó: la gente miraba eso en vez del gol. Cuentas propias y registro plano, sin mails. El seguimiento de la pelota está ajustado a una repe de prueba y con otra calidad de video puede desviarse.",
     pos: { x: 0.95, y: 0.92, px: 0.88, py: 0.35 },
   },
   {
@@ -163,6 +177,8 @@ export const estrellas: Estrella[] = [
       { href: "https://discord.gg/Gfrq4jvFSX", etiqueta: "Discord" },
     ],
     imagenes: [{ src: "/assets/og/mundokaizen.webp", alt: "MundoKaizen, la imagen con la que se comparte mundokaizen.org" }],
+    stack: ["Next.js, React, TypeScript", "styled-components, Redux Toolkit, i18next", "Consume el webserver del grupo; los datos salen de un bot que corre las salas y calcula el ELO"],
+    retos: "Se rehízo la interfaz como V2 (dashboard oscuro estilo esports) y se retiró la V1 completa, sin dejar código ni rutas viejas.",
     pos: { x: 0.34, y: 0.76, px: 0.64, py: 0.69 },
   },
   {
@@ -174,6 +190,8 @@ export const estrellas: Estrella[] = [
     badges: ["Comunidad", "Finalizado"],
     brillo: 2,
     enlaces: [],
+    stack: ["Next.js 15, React 19, TypeScript", "styled-components, Supabase", "Ranking de comentarios por Wilson Score"],
+    retos: "Los comentarios se rankean por Wilson Score y se renderizan de a poco; cada hilo tiene URL compartible. La respuesta oficial es de IA y se adapta al feedback de la comunidad. La moderación está integrada porque se tocan temas delicados.",
     pos: { x: 0.58, y: 0.86, px: 0.9, py: 0.55 },
   },
   {
@@ -186,6 +204,7 @@ export const estrellas: Estrella[] = [
     brillo: 2,
     enlaces: [],
     bundles: [{ nombre: "Astrohooks", href: "/bundles/astrohooks/index.html", imagen: "/assets/projects/astrohooks.webp" }],
+    stack: ["HTML, CSS y JavaScript", "Vue 2", "Canvas"],
     pos: { x: 0.2, y: 0.6, px: 0.32, py: 0.8 },
   },
   {
@@ -201,6 +220,7 @@ export const estrellas: Estrella[] = [
       { nombre: "Sagitario", href: "/bundles/sagitario/index.html", imagen: "/assets/projects/sagitario.webp" },
       { nombre: "Sagitar.io", href: "/bundles/sagitar-io/index.html", imagen: "/assets/projects/sagitar-io.webp" },
     ],
+    stack: ["JavaScript, jQuery", "Howler (audio), keypress (teclado)"],
     pos: { x: 0.19, y: 0.94, px: 0.56, py: 0.92 },
   },
   {

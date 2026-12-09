@@ -288,6 +288,28 @@ function Card({ estrella: e }: { estrella: Estrella }) {
           ))}
         </div>
       )}
+      {e.stack && e.stack.length > 0 && (
+        <section className={styles.seccion}>
+          <h3>Stack y Skills</h3>
+          <ul>
+            {e.stack.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {e.retos && (
+        <section className={styles.seccion}>
+          <h3>Retos y decisiones</h3>
+          <p>{e.retos}</p>
+        </section>
+      )}
+      {e.motivacion && (
+        <section className={styles.seccion}>
+          <h3>Motivación</h3>
+          <p>{e.motivacion}</p>
+        </section>
+      )}
       {e.imagenes && e.imagenes.length > 0 && <Carrusel imagenes={e.imagenes} />}
       {e.bundles && (
         <div className={styles.bundles}>
