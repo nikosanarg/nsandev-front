@@ -216,8 +216,7 @@ export const estrellas: Estrella[] = [
     enlaces: [],
     bundles: [{ nombre: "Astrohooks", href: "/bundles/astrohooks/index.html", imagen: "/assets/projects/astrohooks.webp" }],
     stack: ["HTML, CSS y JavaScript", "Vue 2", "Canvas"],
-    retos: "Un error en una conversión o en la geometría celeste le enseña algo falso
-    __X__ a quien estudia, así que los cálculos se verifican con casos de valor conocido. Sin bundler ni instalación: se abre index.html y funciona, y por eso el orden de los scripts importa.",
+    retos: "Un error en una conversión o en la geometría celeste le enseña algo falso a quien estudia, así que los cálculos se verifican con casos de valor conocido. Sin bundler ni instalación: se abre index.html y funciona, y por eso el orden de los scripts importa.",
     motivacion: "La hice para complementar mi estudio de astronomía en la UNLP: hice primer año, astronomía general. Por pandemia y falta de tiempo no seguí, pero lo sigo haciendo de hobby y me encanta.",
     pos: { x: 0.2, y: 0.6, px: 0.32, py: 0.8 },
   },
